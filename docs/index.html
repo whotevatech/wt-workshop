@@ -39,7 +39,7 @@
       <p class="tag">Build a tool worth keeping.</p>
       <p>Modular tools built from interchangeable heads, handles and bindings. Pick materials for their stats and traits, cast metal parts in a Smeltery, then keep improving your tools by using them: they gain levels, slots and modifiers.</p>
       <div class="badges">
-        <span class="badge beta">Public beta 0.7.0</span>
+        <span class="badge beta">Public beta 0.7.1</span>
         <span class="badge">Minecraft 1.21.1</span>
         <span class="badge">NeoForge 21.1.209+</span>
         <span class="badge">Java 21</span>
@@ -107,7 +107,7 @@
         <tr><td>Sword</td><td>blade + handle + guard</td><td>Sweeping attacks; cuts cobwebs.</td></tr>
         <tr><td>Hammer</td><td>hammer head + tough handle + tough binding</td><td>Mines 3×3 (5×5 and 7×7 with Expanded).</td></tr>
         <tr><td>Excavator</td><td>excavator head + tough handle + tough binding</td><td>Digs 3×3.</td></tr>
-        <tr><td>Broad Axe</td><td>broad axe head + tough handle + tough binding</td><td>Fells whole trees.</td></tr>
+        <tr><td>Broad Axe</td><td>broad axe head + tough handle + tough binding</td><td>Fells whole natural trees (not log buildings).</td></tr>
       </tbody>
     </table></div>
     <p class="note">Sneak to mine a single block with heavy tools. Heavy parts cost more: big heads take 8 material, tough handles and bindings take 3.</p>
@@ -125,7 +125,7 @@
         <tr><td><span class="swatch" style="background:#adb2bc"></span>Stone</td><td class="num">130 / 4 / 1 / stone</td><td>–</td><td><b>Stonebound</b>: mines faster as it wears</td></tr>
         <tr><td><span class="swatch" style="background:#8e8e98"></span>Flint</td><td class="num">150 / 5 / 1.25 / stone</td><td>–</td><td><b>Jagged</b>: hits harder as it wears</td></tr>
         <tr><td><span class="swatch" style="background:#fff1cd"></span>Bone</td><td class="num">100 / 4.5 / 1.25 / stone</td><td class="num">×1.1 dur</td><td><b>Resilient</b>: 10% free uses</td></tr>
-        <tr><td><span class="swatch" style="background:#c4dd78"></span>Bamboo</td><td>–</td><td class="num">×0.85 dur, ×1.15 speed</td><td><b>Lightweight</b></td></tr>
+        <tr><td><span class="swatch" style="background:#c4dd78"></span>Bamboo</td><td>–</td><td class="num">×0.85 dur, ×1.15 speed, +0.2 attack speed</td><td><b>Lightweight</b></td></tr>
         <tr><td><span class="swatch" style="background:#ffb43c"></span>Blaze rod</td><td>–</td><td class="num">×1.1 speed, ×1.1 atk</td><td><b>Blazing</b>: ignites targets</td></tr>
         <tr><td><span class="swatch" style="background:#ffaa78"></span>Copper <span class="pill cast">cast</span></td><td class="num">210 / 5 / 1 / stone</td><td class="num">×1.05 dur</td><td><b>Dwarven</b>: faster the deeper you are</td></tr>
         <tr><td><span class="swatch" style="background:#e7f0f8"></span>Iron <span class="pill cast">cast</span></td><td class="num">280 / 6 / 2 / iron</td><td class="num">×1.35 dur</td><td><b>Magnetic</b>: drops fly to you</td></tr>
@@ -141,8 +141,8 @@
       <thead><tr><th>Material</th><th>Bonus</th><th>Trait</th></tr></thead>
       <tbody>
         <tr><td>String</td><td>–</td><td>–</td></tr>
-        <tr><td>Leather</td><td>+15% durability</td><td><b>Tanned</b></td></tr>
-        <tr><td>Honeycomb</td><td>+5% mining speed</td><td><b>Waxed</b></td></tr>
+        <tr><td>Leather</td><td>+15% durability, then +10% (Tanned)</td><td><b>Tanned</b></td></tr>
+        <tr><td>Honeycomb</td><td>+5% mining speed, then +5% (Waxed)</td><td><b>Waxed</b></td></tr>
         <tr><td>Chain</td><td>+10% durability</td><td><b>Reinforced</b>: counts as one level of Reinforced</td></tr>
       </tbody>
     </table></div>

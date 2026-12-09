@@ -21,6 +21,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext.Block;
 import net.minecraft.world.level.ClipContext.Fluid;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -59,9 +60,16 @@ public final class ToolEvents {
             Level level = player.level();
             ToolData data = WorkshopTool.data(stack);
             int radius = 1 + data.modifierLevel(Modifier.EXPANDED);
-            List<BlockPos> targets = tool.type.area == ToolType.Area.TREE && center.is(BlockTags.LOGS)
-               ? treeBlocks(level, origin, WorkshopConfig.maxTreeLogs())
-               : planeBlocks(player, origin, radius);
+            List<BlockPos> targets;
+            if (tool.type.area == ToolType.Area.TREE && center.is(BlockTags.LOGS)) {
+               targets = treeBlocks(level, origin, WorkshopConfig.maxTreeLogs());
+               // Only fell natural trees: a log build (cabin, beams) has no natural leaves touching it.
+               if (!touchesNaturalLeaves(level, targets)) {
+                  return;
+               }
+            } else {
+               targets = planeBlocks(player, origin, radius);
+            }
             float centerHardness = center.getDestroySpeed(level, origin);
             breakingArea = true;
 
@@ -70,7 +78,9 @@ public final class ToolEvents {
                   if (!pos.equals(origin) && WorkshopTool.usable(player.getMainHandItem())) {
                      BlockState state = level.getBlockState(pos);
                      float hardness = state.getDestroySpeed(level, pos);
-                     if (!state.isAir() && !(hardness < 0.0F) && !(hardness > centerHardness + 2.0F) && state.is(tool.type.mineable)) {
+                     // Never break a neighbour this tool can't harvest: that would destroy ores with no drop.
+                     boolean harvestable = !state.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(player.getMainHandItem(), state);
+                     if (!state.isAir() && hardness >= 0.0F && hardness <= centerHardness + 2.0F && state.is(tool.type.mineable) && harvestable) {
                         player.gameMode.destroyBlock(pos);
                      }
                   }
@@ -85,21 +95,10 @@ public final class ToolEvents {
    }
 
    private static List<BlockPos> planeBlocks(Player player, BlockPos center, int radius) {
-      Direction var10000;
-      label35: {
-         double reach = player.blockInteractionRange();
-         Vec3 eye = player.getEyePosition();
-         Vec3 end = eye.add(player.getViewVector(1.0F).scale(reach));
-         HitResult hit = player.level().clip(new ClipContext(eye, end, Block.OUTLINE, Fluid.NONE, player));
-         if (hit instanceof BlockHitResult bhr && hit.getType() == Type.BLOCK) {
-            var10000 = bhr.getDirection();
-            break label35;
-         }
-
-         var10000 = Direction.UP;
-      }
-
-      Direction face = var10000;
+      Vec3 eye = player.getEyePosition();
+      Vec3 end = eye.add(player.getViewVector(1.0F).scale(player.blockInteractionRange()));
+      HitResult hit = player.level().clip(new ClipContext(eye, end, Block.OUTLINE, Fluid.NONE, player));
+      Direction face = hit instanceof BlockHitResult bhr && hit.getType() == Type.BLOCK ? bhr.getDirection() : Direction.UP;
       List<BlockPos> out = new ArrayList<>();
 
       for (int a = -radius; a <= radius; a++) {
@@ -108,12 +107,24 @@ public final class ToolEvents {
                case X -> center.offset(0, a, b);
                case Y -> center.offset(a, 0, b);
                case Z -> center.offset(a, b, 0);
-               default -> throw new MatchException(null, null);
             });
          }
       }
 
       return out;
+   }
+
+   private static boolean touchesNaturalLeaves(Level level, List<BlockPos> logs) {
+      for (BlockPos log : logs) {
+         for (Direction dir : Direction.values()) {
+            BlockState state = level.getBlockState(log.relative(dir));
+            if (state.is(BlockTags.LEAVES) && !(state.hasProperty(LeavesBlock.PERSISTENT) && state.getValue(LeavesBlock.PERSISTENT))) {
+               return true;
+            }
+         }
+      }
+
+      return false;
    }
 
    private static List<BlockPos> treeBlocks(Level level, BlockPos start, int limit) {
@@ -151,7 +162,7 @@ public final class ToolEvents {
          ItemStack tool = event.getTool();
          ToolData data = WorkshopTool.data(tool);
          if (data != null && tool.getItem() instanceof WorkshopTool wt) {
-            ToolStats var10 = ToolStats.of(wt.type, data);
+            ToolStats stats = ToolStats.of(wt.type, data);
             if (data.modifierLevel(Modifier.AUTOSMELT) > 0) {
                for (ItemEntity entity : event.getDrops()) {
                   ItemStack drop = entity.getItem();
@@ -164,7 +175,7 @@ public final class ToolEvents {
                }
             }
 
-            if (var10.magnetic(data)) {
+            if (stats.magnetic(data)) {
                pullToPlayer(event.getDrops(), player);
             }
          }

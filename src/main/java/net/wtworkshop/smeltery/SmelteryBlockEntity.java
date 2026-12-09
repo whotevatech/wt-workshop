@@ -3,6 +3,12 @@ package net.wtworkshop.smeltery;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup.Provider;
@@ -56,14 +62,27 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
    public static final int DATA_SIZE = 27;
    private final ItemStackHandler items = new ItemStackHandler(6) {
       protected void onContentsChanged(int slot) {
-         // Progress belongs to the current input, never the next item inserted.
-         if (slot < INPUTS) {
-            SmelteryBlockEntity.this.meltProgress[slot] = 0;
+         // Progress belongs to the item being worked on. Topping up the same stack (a hopper
+         // adding more ore every 8 ticks) must not reset it; swapping to a different item must.
+         if (slot < INPUTS || slot == CAST) {
+            ItemStack now = this.getStackInSlot(slot);
+            ItemStack before = SmelteryBlockEntity.this.tracked[slot];
+            if (!ItemStack.isSameItemSameComponents(before, now)) {
+               if (slot == CAST) {
+                  SmelteryBlockEntity.this.castProgress = 0;
+               } else {
+                  SmelteryBlockEntity.this.meltProgress[slot] = 0;
+               }
+            }
+
+            SmelteryBlockEntity.this.tracked[slot] = now.copyWithCount(1);
          }
-         if (slot == CAST) {
-            SmelteryBlockEntity.this.castProgress = 0;
-         }
+
          SmelteryBlockEntity.this.setChanged();
+      }
+
+      protected void onLoad() {
+         SmelteryBlockEntity.this.trackAll();
       }
 
       public boolean isItemValid(int slot, ItemStack stack) {
@@ -73,6 +92,8 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
    private final List<SmelteryBlockEntity.Fluid> tank = new ArrayList<>();
    private final int[] meltProgress = new int[3];
    private final int[] meltTime = new int[3];
+   /** One-item copy of what each input/cast slot last held, used to tell top-ups from swaps. */
+   private final ItemStack[] tracked = new ItemStack[]{ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
    private int burn;
    private int burnMax;
    private int castProgress;
@@ -112,6 +133,12 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
 
    public SmelteryBlockEntity(BlockPos pos, BlockState state) {
       super((BlockEntityType)Registration.SMELTERY_BE.get(), pos, state);
+   }
+
+   private void trackAll() {
+      for (int i = 0; i < SLOTS; i++) {
+         this.tracked[i] = this.items.getStackInSlot(i).copyWithCount(1);
+      }
    }
 
    public static boolean validFor(int slot, ItemStack stack, Level level) {
@@ -431,6 +458,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
       tag.putInt("burn", this.burn);
       tag.putInt("burnMax", this.burnMax);
       tag.putIntArray("melt", this.meltProgress);
+      tag.putInt("cast", this.castProgress);
    }
 
    protected void loadAdditional(CompoundTag tag, Provider registries) {
@@ -450,6 +478,47 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
       this.burnMax = tag.getInt("burnMax");
       int[] melt = tag.getIntArray("melt");
       System.arraycopy(melt, 0, this.meltProgress, 0, Math.min(melt.length, 3));
+      this.castProgress = tag.getInt("cast");
+      this.trackAll();
+   }
+
+   // The tank travels with the block: breaking a smeltery keeps its molten contents on the item
+   // (copied by the loot table) and placing it again restores them.
+   protected void collectImplicitComponents(DataComponentMap.Builder components) {
+      super.collectImplicitComponents(components);
+      if (!this.tank.isEmpty()) {
+         components.set(Registration.SMELTERY_TANK.get(), this.tank.stream().map(f -> new StoredFluid(f.molten.id(), f.amount)).toList());
+      }
+   }
+
+   protected void applyImplicitComponents(DataComponentInput input) {
+      super.applyImplicitComponents(input);
+      List<StoredFluid> stored = input.get(Registration.SMELTERY_TANK.get());
+      if (stored != null) {
+         this.tank.clear();
+         for (StoredFluid f : stored) {
+            Molten m = Molten.get(f.molten());
+            if (m != null && f.amount() > 0 && this.tank.size() < MAX_FLUIDS) {
+               this.tank.add(new SmelteryBlockEntity.Fluid(m, f.amount()));
+            }
+         }
+      }
+   }
+
+   @SuppressWarnings("deprecation")
+   public void removeComponentsFromTag(CompoundTag tag) {
+      super.removeComponentsFromTag(tag);
+      tag.remove("tank");
+   }
+
+   public static record StoredFluid(String molten, int amount) {
+      public static final Codec<StoredFluid> CODEC = RecordCodecBuilder.create(
+         i -> i.group(Codec.STRING.fieldOf("molten").forGetter(StoredFluid::molten), Codec.INT.fieldOf("amount").forGetter(StoredFluid::amount))
+            .apply(i, StoredFluid::new)
+      );
+      public static final StreamCodec<ByteBuf, StoredFluid> STREAM_CODEC = StreamCodec.composite(
+         ByteBufCodecs.STRING_UTF8, StoredFluid::molten, ByteBufCodecs.VAR_INT, StoredFluid::amount, StoredFluid::new
+      );
    }
 
    public static record CastPlan(ItemStack result, int amount, boolean consumesCast) {

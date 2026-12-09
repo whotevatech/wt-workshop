@@ -1,3 +1,23 @@
+# 0.7.1-beta.1
+
+Fixes
+- Hammer and Excavator no longer destroy surrounding blocks they can't harvest. Before, a stone hammer could break nearby diamond ore and drop nothing.
+- A smeltery fed by a hopper now melts properly. Topping up an input stack no longer resets its melting progress (only swapping to a different item does).
+- The Broad Axe only fells natural trees. Log buildings and pillars with no natural leaves touching them are left standing.
+- Breaking a smeltery keeps its molten contents on the item (shown in the tooltip); placing it again restores them.
+- Casting progress is saved with the world.
+
+Balance
+- Lightweight (bamboo handle): +0.2 attack speed per level.
+- Tanned (leather binding): +10% durability per level.
+- Waxed (honeycomb binding): +5% mining speed per level.
+- These traits only showed on tooltips before; the material base stats are unchanged.
+- Clearer Enhanced trait description.
+
+Other
+- Added GameTests for all of the above.
+- BeeBlock addon 0.1.0-beta.1 works with this version unchanged.
+
 # 0.7.0-beta.1 + BeeBlock addon 0.1.0-beta.1 (first public beta)
 
 - First public release. Gameplay is the same as 0.7.0-alpha.1 / addon 0.1.0-alpha.1.

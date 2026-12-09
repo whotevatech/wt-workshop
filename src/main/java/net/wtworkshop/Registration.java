@@ -70,6 +70,9 @@ public final class Registration {
    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> PART_MATERIAL = COMPONENTS.registerComponentType(
       "material", b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8)
    );
+   public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.List<SmelteryBlockEntity.StoredFluid>>> SMELTERY_TANK = COMPONENTS.registerComponentType(
+      "smeltery_tank", b -> b.persistent(SmelteryBlockEntity.StoredFluid.CODEC.listOf()).networkSynchronized(SmelteryBlockEntity.StoredFluid.STREAM_CODEC.apply(ByteBufCodecs.list()))
+   );
    public static final DeferredBlock<StationBlock> TOOL_STATION = BLOCKS.register("tool_station", () -> new StationBlock(wood()));
    public static final DeferredBlock<PartBuilderBlock> PART_BUILDER = BLOCKS.register("part_builder", () -> new PartBuilderBlock(wood()));
    public static final DeferredBlock<SmelteryBlock> SMELTERY = BLOCKS.register(
@@ -85,7 +88,20 @@ public final class Registration {
    );
    public static final DeferredItem<BlockItem> TOOL_STATION_ITEM = ITEMS.registerSimpleBlockItem(TOOL_STATION);
    public static final DeferredItem<BlockItem> PART_BUILDER_ITEM = ITEMS.registerSimpleBlockItem(PART_BUILDER);
-   public static final DeferredItem<BlockItem> SMELTERY_ITEM = ITEMS.registerSimpleBlockItem(SMELTERY);
+   public static final DeferredItem<BlockItem> SMELTERY_ITEM = ITEMS.register("smeltery", () -> new BlockItem(SMELTERY.get(), new Item.Properties()) {
+      @Override
+      public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+         var tank = stack.get(SMELTERY_TANK.get());
+         if (tank != null) {
+            for (var fluid : tank) {
+               var molten = net.wtworkshop.smeltery.Molten.get(fluid.molten());
+               if (molten != null) {
+                  lines.add(Component.translatable("tooltip.wt_workshop.smeltery_tank", molten.displayName(), fluid.amount()).withStyle(net.minecraft.ChatFormatting.GRAY));
+               }
+            }
+         }
+      }
+   });
    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmelteryBlockEntity>> SMELTERY_BE = BLOCK_ENTITIES.register(
       "smeltery", () -> Builder.of(SmelteryBlockEntity::new, new Block[]{(Block)SMELTERY.get()}).build(null)
    );
