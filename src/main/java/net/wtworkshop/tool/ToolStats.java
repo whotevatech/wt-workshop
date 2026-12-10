@@ -78,7 +78,7 @@ public record ToolStats(
          double attack = (double)((type.baseAttack + head.attack() * type.attackScale) * handle.attack());
          attack += 0.75 * (double)data.modifierLevel(Modifier.SHARPNESS) + 0.5 * (double)diamond + 0.5 * (double)netherite;
          durability *= Math.max(0.1, 1 + 0.10 * traits.getOrDefault(Trait.TEMPERED,0) + 0.10 * traits.getOrDefault(Trait.TANNED,0) - 0.05 * traits.getOrDefault(Trait.FLEXIBLE,0));
-         speed *= Math.max(0.1, 1 + 0.05 * traits.getOrDefault(Trait.FLEXIBLE,0) + 0.05 * traits.getOrDefault(Trait.WAXED,0) - 0.05 * traits.getOrDefault(Trait.BALANCED,0));
+         speed *= Math.max(0.1, 1 + 0.05 * traits.getOrDefault(Trait.FLEXIBLE,0) + 0.05 * traits.getOrDefault(Trait.HONEYED,0) - 0.05 * traits.getOrDefault(Trait.BALANCED,0));
          attack *= Math.max(0.1, 1 - 0.05 * traits.getOrDefault(Trait.TEMPERED,0));
          float attackSpeed = type.attackSpeed + 0.15F * traits.getOrDefault(Trait.BALANCED,0) + 0.2F * traits.getOrDefault(Trait.LIGHTWEIGHT,0);
          int tierRank = rank(head.tier());

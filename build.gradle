@@ -1,5 +1,5 @@
 plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.148' }
-version = '0.8.2-beta.1'
+version = '0.8.3-beta.1'
 group = 'net.wtworkshop'
 base { archivesName = 'wt-workshop' }
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }

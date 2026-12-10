@@ -1,3 +1,8 @@
+# 0.8.3-beta.1
+
+- Renamed the honeycomb binding's trait from Waxed to **Honeyed**, so it no longer shares a name with the BeeBlock addon's Waxed modifier. The effect is unchanged (+5% mining speed per level), and existing tools update automatically.
+- BeeBlock addon 0.2.2-beta.1 works with this version unchanged.
+
 # BeeBlock addon 0.2.2-beta.1
 
 - Fixed the WT Workshop version check. It now accepts any 0.8.x release (0.8.1 or newer) and refuses 0.9 test builds, which could change things the addon relies on. 0.2.1 would have loaded with an early 0.9 build.

@@ -22,7 +22,7 @@ public enum Trait {
    LIGHTWEIGHT(ChatFormatting.GREEN),
    BLAZING(ChatFormatting.GOLD),
    TANNED(ChatFormatting.GOLD),
-   WAXED(ChatFormatting.YELLOW),
+   HONEYED(ChatFormatting.YELLOW),
    REINFORCED(ChatFormatting.GRAY);
 
    public final ChatFormatting color;

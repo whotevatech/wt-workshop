@@ -98,7 +98,7 @@ public final class Materials {
       ToolMaterial.builder("leather", 13538662).binding(0.15F, 0.0F).trait(PartRole.BINDING, Trait.TANNED, 1).build()
    );
    public static final ToolMaterial HONEYCOMB = register(
-      ToolMaterial.builder("honeycomb", 16760907).binding(0.0F, 0.05F).trait(PartRole.BINDING, Trait.WAXED, 1).build()
+      ToolMaterial.builder("honeycomb", 16760907).binding(0.0F, 0.05F).trait(PartRole.BINDING, Trait.HONEYED, 1).build()
    );
    public static final ToolMaterial CHAIN = register(
       ToolMaterial.builder("chain", 9081763).binding(0.1F, 0.0F).trait(PartRole.BINDING, Trait.REINFORCED, 1).build()
