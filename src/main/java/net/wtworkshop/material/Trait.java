@@ -5,6 +5,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
 public enum Trait {
+   BALANCED(ChatFormatting.AQUA),
+   TEMPERED(ChatFormatting.GOLD),
+   FLEXIBLE(ChatFormatting.GREEN),
    ECOLOGICAL(ChatFormatting.GREEN),
    STONEBOUND(ChatFormatting.GRAY),
    JAGGED(ChatFormatting.GRAY),

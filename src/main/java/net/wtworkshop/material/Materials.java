@@ -43,6 +43,7 @@ public final class Materials {
          .castable()
          .head(210, 5.0F, 1.0F, Tiers.STONE)
          .handle(1.05F, 1.0F, 1.0F)
+         .trait(PartRole.HANDLE, Trait.TEMPERED, 1)
          .trait(PartRole.HEAD, Trait.DWARVEN, 1)
          .build()
    );
@@ -51,6 +52,7 @@ public final class Materials {
          .castable()
          .head(280, 6.0F, 2.0F, Tiers.IRON)
          .handle(1.35F, 0.95F, 1.05F)
+         .trait(PartRole.HANDLE, Trait.BALANCED, 1)
          .trait(PartRole.HEAD, Trait.MAGNETIC, 1)
          .build()
    );
@@ -91,7 +93,7 @@ public final class Materials {
          .trait(PartRole.HANDLE, Trait.FIREPROOF, 1)
          .build()
    );
-   public static final ToolMaterial STRING = register(ToolMaterial.builder("string", 16774627).binding(0.0F, 0.0F).build());
+   public static final ToolMaterial STRING = register(ToolMaterial.builder("string", 16774627).binding(0.0F, 0.0F).trait(PartRole.BINDING, Trait.FLEXIBLE, 1).build());
    public static final ToolMaterial LEATHER = register(
       ToolMaterial.builder("leather", 13538662).binding(0.15F, 0.0F).trait(PartRole.BINDING, Trait.TANNED, 1).build()
    );

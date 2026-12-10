@@ -39,7 +39,7 @@
       <p class="tag">Build a tool worth keeping.</p>
       <p>Modular tools built from interchangeable heads, handles and bindings. Pick materials for their stats and traits, cast metal parts in a Smeltery, then keep improving your tools by using them: they gain levels, slots and modifiers.</p>
       <div class="badges">
-        <span class="badge beta">Public beta 0.7.1</span>
+        <span class="badge beta">Public beta 0.8.2</span>
         <span class="badge">Minecraft 1.21.1</span>
         <span class="badge">NeoForge 21.1.209+</span>
         <span class="badge">Java 21</span>
@@ -61,9 +61,9 @@
 <section>
   <div class="wrap">
     <div class="shots">
-      <figure><img src="img/station-modifier.png" alt="Tool Station adding Haste to an iron pickaxe" loading="lazy"><figcaption>Every change is previewed before you commit: stats, cost and slots.</figcaption></figure>
-      <figure><img src="img/station-repair.png" alt="Tool Station repairing a pickaxe with iron ingots" loading="lazy"><figcaption>Repair with the head's own material.</figcaption></figure>
-      <figure><img src="img/station-expansion.png" alt="Tool Station applying a Copper Expansion Brace" loading="lazy"><figcaption>Expansion braces permanently add slots.</figcaption></figure>
+      <figure><img src="img/station-0.8.png" alt="Tool Station previewing Haste on an iron pickaxe" loading="lazy"><figcaption>Every change is previewed before you commit: stats, cost and slots. Name your tools here too.</figcaption></figure>
+      <figure><img src="img/tools-0.8.png" alt="The eight WT Workshop tools" loading="lazy"><figcaption>Eight tools, each tinted by the materials you build it from.</figcaption></figure>
+      <figure><img src="img/workstations-0.8.png" alt="Tool Station, Part Builder and Smeltery" loading="lazy"><figcaption>Tool Station, Part Builder and Smeltery.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -90,6 +90,7 @@
         <h3>Assemble &amp; refit</h3>
         <p>A stick over a crafting table, with planks at the sides and below. Three parts make a tool.</p>
         <p>Put a tool in to swap a part, repair it, add a modifier, or remove one with a sponge.</p>
+        <p>Type in the name box to rename a tool (blank restores the default). The Guide button opens the Workshop Guide, which is also craftable as a book.</p>
       </div>
     </div>
     <p class="note"><strong>Tools never break.</strong> At 1 durability a tool is <em>worn</em>: no drops and no damage bonus, and it mines at hand speed until you repair it.</p>
@@ -127,8 +128,8 @@
         <tr><td><span class="swatch" style="background:#fff1cd"></span>Bone</td><td class="num">100 / 4.5 / 1.25 / stone</td><td class="num">×1.1 dur</td><td><b>Resilient</b>: 10% free uses</td></tr>
         <tr><td><span class="swatch" style="background:#c4dd78"></span>Bamboo</td><td>–</td><td class="num">×0.85 dur, ×1.15 speed, +0.2 attack speed</td><td><b>Lightweight</b></td></tr>
         <tr><td><span class="swatch" style="background:#ffb43c"></span>Blaze rod</td><td>–</td><td class="num">×1.1 speed, ×1.1 atk</td><td><b>Blazing</b>: ignites targets</td></tr>
-        <tr><td><span class="swatch" style="background:#ffaa78"></span>Copper <span class="pill cast">cast</span></td><td class="num">210 / 5 / 1 / stone</td><td class="num">×1.05 dur</td><td><b>Dwarven</b>: faster the deeper you are</td></tr>
-        <tr><td><span class="swatch" style="background:#e7f0f8"></span>Iron <span class="pill cast">cast</span></td><td class="num">280 / 6 / 2 / iron</td><td class="num">×1.35 dur</td><td><b>Magnetic</b>: drops fly to you</td></tr>
+        <tr><td><span class="swatch" style="background:#ffaa78"></span>Copper <span class="pill cast">cast</span></td><td class="num">210 / 5 / 1 / stone</td><td class="num">×1.05 dur, <b>Tempered</b>: +10% dur, −5% attack</td><td><b>Dwarven</b>: faster the deeper you are</td></tr>
+        <tr><td><span class="swatch" style="background:#e7f0f8"></span>Iron <span class="pill cast">cast</span></td><td class="num">280 / 6 / 2 / iron</td><td class="num">×1.35 dur, <b>Balanced</b>: +0.15 attack speed, −5% mining speed</td><td><b>Magnetic</b>: drops fly to you</td></tr>
         <tr><td><span class="swatch" style="background:#ffd45c"></span>Gold <span class="pill cast">cast</span></td><td class="num">64 / 12 / 0 / gold</td><td class="num">×1.1 speed</td><td><b>Lustrous</b>: double tool XP</td></tr>
         <tr><td><span class="swatch" style="background:#ffb9a8"></span>Rose gold <span class="pill cast">cast</span></td><td class="num">200 / 9 / 1 / iron</td><td class="num">×1.05 speed</td><td><b>Enhanced</b>: +1 upgrade slot</td></tr>
         <tr><td><span class="swatch" style="background:#d9a3f0"></span>Amethyst bronze <span class="pill cast">cast</span></td><td class="num">300 / 6.5 / 1.5 / iron</td><td class="num">×1.1 dur</td><td><b>Crumbling</b>: soft blocks break much faster</td></tr>
@@ -140,7 +141,7 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Material</th><th>Bonus</th><th>Trait</th></tr></thead>
       <tbody>
-        <tr><td>String</td><td>–</td><td>–</td></tr>
+        <tr><td>String</td><td>–</td><td><b>Flexible</b>: +5% mining speed, −5% durability</td></tr>
         <tr><td>Leather</td><td>+15% durability, then +10% (Tanned)</td><td><b>Tanned</b></td></tr>
         <tr><td>Honeycomb</td><td>+5% mining speed, then +5% (Waxed)</td><td><b>Waxed</b></td></tr>
         <tr><td>Chain</td><td>+10% durability</td><td><b>Reinforced</b>: counts as one level of Reinforced</td></tr>
@@ -236,7 +237,7 @@ A C A     D diamond · I iron block
     <div class="grid two" style="align-items:center">
       <div>
         <h2>WT BeeBlock Workshop</h2>
-        <p class="lead" style="margin-bottom:16px">A separate optional addon with two hive-themed modifiers: <b>Waxed</b> durability protection and <b>Honeybound</b> slowing hits. Works with vanilla honeycomb and honey bottles, plus Forestry and Productive Bees if installed.</p>
+        <p class="lead" style="margin-bottom:16px">A separate optional addon with four hive-themed modifiers: <b>Waxed</b> and <b>Propolis Seal</b> durability protection, <b>Honeybound</b> slowing hits and <b>Royal Renewal</b> self-repair. Works with vanilla items, plus Forestry and Productive Bees if installed.</p>
         <a class="btn ghost" href="beeblock.html">About the addon</a>
         <a class="btn ghost" href="https://www.curseforge.com/minecraft/mc-mods/wt-beeblock-workshop">Addon on CurseForge</a>
       </div>

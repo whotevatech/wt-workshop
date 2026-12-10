@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "forestry:propolis",
+      "required": false
+    },
+    {
+      "id": "forestry:propolis_sticky",
+      "required": false
+    },
+    "minecraft:magma_cream"
+  ]
+}

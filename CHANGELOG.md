@@ -1,4 +1,4 @@
-# 0.7.1-beta.1
+# 0.8.2-beta.1
 
 Fixes
 - Hammer and Excavator no longer destroy surrounding blocks they can't harvest. Before, a stone hammer could break nearby diamond ore and drop nothing.
@@ -11,19 +11,35 @@ Balance
 - Lightweight (bamboo handle): +0.2 attack speed per level.
 - Tanned (leather binding): +10% durability per level.
 - Waxed (honeycomb binding): +5% mining speed per level.
-- These traits only showed on tooltips before; the material base stats are unchanged.
+- These three traits only showed on tooltips before; material base stats are unchanged.
 - Clearer Enhanced trait description.
 
 Other
 - Added GameTests for all of the above.
-- BeeBlock addon 0.1.0-beta.1 works with this version unchanged.
+- BeeBlock addon 0.2.1-beta.1 works with this version unchanged.
+
+# 0.8.1-beta.1 + BeeBlock addon 0.2.1-beta.1
+
+- Integrated the reviewed tool and part restyle, all 88 modifier overlays, and the eight new workstation textures.
+- Added the Tool Station bench vise with a matching selection shape.
+- Preserved grayscale material tinting, layered rendering, and the axe orientation fix.
+- Added checksum-verified artwork masters restored after legacy texture generation.
+
+# 0.8.0-beta.1 + BeeBlock addon 0.2.0-beta.1
+
+- Added a self-contained Workshop Guide, accessible at the station or as a crafted book.
+- Added free tool naming at the Tool Station, including restoring default names.
+- Added three role-specific material traits with trade-offs: Balanced, Tempered and Flexible.
+- Added a part comparison panel for material changes, traits, mining tier, attack rate and full durability values.
+- BeeBlock 0.2.0: added Propolis Seal durability protection and Royal Renewal held-tool repair, with configurable ingredients and server settings.
+
+# 0.7.1-beta.1 + BeeBlock addon 0.1.1-beta.1 (axe hotfix)
+
+- Fixed the axe and broad axe blades facing backward when held; realigned handles, bindings, accents, broad axe head, pattern and cast art.
 
 # 0.7.0-beta.1 + BeeBlock addon 0.1.0-beta.1 (first public beta)
 
-- First public release. Gameplay is the same as 0.7.0-alpha.1 / addon 0.1.0-alpha.1.
-- Each jar now includes the MIT licence, third-party notice and a mod logo.
-- The addon requires WT Workshop 0.7.x (from 0.7.0-beta.1; 0.8 pre-releases are excluded).
-- The GameTest structure is no longer packed into the release jar.
+- First public release on CurseForge and GitHub.
 
 # 0.7.0-alpha.1 + BeeBlock addon 0.1.0-alpha.1
 

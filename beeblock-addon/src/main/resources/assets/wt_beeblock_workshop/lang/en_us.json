@@ -2,5 +2,9 @@
   "modifier.wt_beeblock_workshop.waxed": "Waxed",
   "modifier.wt_beeblock_workshop.waxed.desc": "Prevents %s%% of remaining wear per level; total saving caps at 90%%.",
   "modifier.wt_beeblock_workshop.honeybound": "Honeybound",
-  "modifier.wt_beeblock_workshop.honeybound.desc": "Melee health damage applies Slowness for %s seconds. Strength follows level. Honey bottles return glass."
+  "modifier.wt_beeblock_workshop.honeybound.desc": "Melee health damage applies Slowness for %s seconds. Strength follows level. Honey bottles return glass.",
+  "modifier.wt_beeblock_workshop.propolis_seal": "Propolis Seal",
+  "modifier.wt_beeblock_workshop.propolis_seal.desc": "Prevents %s%% of remaining durability wear per level. Up to level II by default; total saving stays capped at 90%%. Use propolis or magma cream.",
+  "modifier.wt_beeblock_workshop.royal_renewal": "Royal Renewal",
+  "modifier.wt_beeblock_workshop.royal_renewal.desc": "Repairs %s durability on one held tool every %s seconds while food is at least 18/20. Costs %s food exhaustion per repair; survival/adventure only. Use royal jelly or glistering melon slices."
 }

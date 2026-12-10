@@ -18,6 +18,7 @@ public final class Workshop {
 
    public Workshop(IEventBus bus, ModContainer container) {
       Registration.register(bus);
+      bus.addListener(net.wtworkshop.network.RenameToolPayload::register);
       bus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e)->net.wtworkshop.api.AddonModifiers.freeze());
       container.registerConfig(Type.SERVER, WorkshopConfig.SPEC);
       bus.addListener(Loading.class, e -> ToolStats.clearCache());

@@ -142,16 +142,19 @@ public final class RegressionTests {
 
    @GameTest(template = "empty")
    public static void cosmeticTraitsNowDoSomething(GameTestHelper h) {
-      var plain = ToolStats.of(ToolType.PICKAXE, ToolData.of("iron", "wood", "string"));
+      // Leather vs chain binding / bamboo vs wood handle: compare against the stats the parts alone would give.
+      var chain = ToolStats.of(ToolType.PICKAXE, ToolData.of("iron", "wood", "chain"));
       var tanned = ToolStats.of(ToolType.PICKAXE, ToolData.of("iron", "wood", "leather"));
       var waxed = ToolStats.of(ToolType.PICKAXE, ToolData.of("iron", "wood", "honeycomb"));
-      var light = ToolStats.of(ToolType.PICKAXE, ToolData.of("iron", "bamboo", "string"));
+      var wood = ToolStats.of(ToolType.PICKAXE, ToolData.of("iron", "wood", "leather"));
+      var light = ToolStats.of(ToolType.PICKAXE, ToolData.of("iron", "bamboo", "leather"));
       h.assertTrue(tanned.trait(Trait.TANNED) > 0 && waxed.trait(Trait.WAXED) > 0 && light.trait(Trait.LIGHTWEIGHT) > 0, "Trait missing from material");
-      h.assertTrue(light.attackSpeed() > plain.attackSpeed(), "Lightweight did not speed up swings");
-      float leatherBase = 1.0F + Materials.LEATHER.binding().durability();
-      h.assertTrue(tanned.durability() > Math.round(plain.durability() * leatherBase), "Tanned gave no extra durability");
-      float waxBase = (1.0F + Materials.HONEYCOMB.binding().speed()) / (1.0F + Materials.STRING.binding().speed());
-      h.assertTrue(waxed.speed() > plain.speed() * waxBase + 0.001F, "Waxed gave no extra speed");
+      h.assertTrue(light.attackSpeed() >= wood.attackSpeed() + 0.19F, "Lightweight did not speed up swings");
+      float leatherShare = (1.0F + Materials.LEATHER.binding().durability()) / (1.0F + Materials.CHAIN.binding().durability());
+      float chainOnly = chain.durability() / (1.0F + 0.10F * chain.trait(Trait.TANNED));
+      h.assertTrue(tanned.durability() >= Math.round(chainOnly * leatherShare * 1.09F), "Tanned gave no extra durability");
+      float waxShare = (1.0F + Materials.HONEYCOMB.binding().speed()) / (1.0F + Materials.CHAIN.binding().speed());
+      h.assertTrue(waxed.speed() >= chain.speed() * waxShare * 1.049F, "Waxed gave no extra speed");
       h.succeed();
    }
 }

@@ -1,4 +1,4 @@
-# WT Workshop addon API 0.7 (alpha)
+# WT Workshop addon API 0.8 (beta)
 
 The base mod contains no BeeBlock item dependencies. A separate Java addon registers namespaced modifier definitions with net.wtworkshop.api.AddonModifiers during its mod constructor. The included beeblock-addon source is the working example.
 
@@ -23,10 +23,10 @@ Keep client-only code out of common addon constructors.
 
 ## Build
 Java 21: gradlew.bat build
-This produces the base JAR and separate wt-beeblock-workshop-0.1.0-alpha.1.jar.
+This produces the base JAR and separate wt-beeblock-workshop-0.2.0-beta.1.jar.
 Core engine tests: gradlew.bat runGameTestServer
 Addon engine tests: gradlew.bat runGameTestServer -PwithBeeAddon
 Optional installed Forestry test dependencies: -PbeeModsDir=<instance mods directory>.
 Optional viewers: -Pviewer=emi, jei or both.
 
-No external mod binaries are bundled. This is an alpha Java API; pin your addon dependency to a compatible base release.
+No external mod binaries are bundled. This is a beta Java API; pin your addon dependency to a compatible base release.

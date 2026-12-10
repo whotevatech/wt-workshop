@@ -18,19 +18,53 @@ import net.wtworkshop.tool.WorkshopTool;
 import net.wtworkshop.util.Text;
 
 public class StationScreen extends AbstractContainerScreen<StationMenu> {
+   private net.minecraft.client.gui.components.EditBox nameField;
+   private net.minecraft.client.gui.components.Button renameButton;
+   private ItemStack lastTool = ItemStack.EMPTY;
+   private boolean comparison;
+
    public StationScreen(StationMenu menu, Inventory inventory, Component title) {
       super(menu, inventory, title);
       this.imageWidth = 402;
-      this.imageHeight = 236;
-      this.inventoryLabelY = 140;
+      this.imageHeight = 266;
+      this.inventoryLabelY = 170;
+   }
+
+   @Override protected void init() {
+      super.init();
+      nameField = addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font,leftPos+12,topPos+140,116,18,Component.translatable("screen.wt_workshop.rename")));
+      nameField.setMaxLength(100);
+      nameField.setHint(Component.translatable("screen.wt_workshop.rename.hint"));
+      renameButton=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable("screen.wt_workshop.rename.apply"),b->rename()).bounds(leftPos+132,topPos+139,42,20).build());
+      addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable("screen.wt_workshop.compare"),b->{comparison=!comparison;}).bounds(leftPos+323,topPos+32,63,18).build());
+      addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable("screen.wt_workshop.guide"),b->ClientHooks.openGuide(this)).bounds(leftPos+318,topPos+240,68,20).build());
+      lastTool=ItemStack.EMPTY;syncName();
+   }
+   private void rename() {
+      if(renameButton.active)net.neoforged.neoforge.network.PacketDistributor.sendToServer(new net.wtworkshop.network.RenameToolPayload(menu.containerId,nameField.getValue()));
+   }
+   private void syncName(){
+      ItemStack tool=menu.tool();
+      if(!ItemStack.isSameItemSameComponents(lastTool,tool)) {
+         var name=tool.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
+         nameField.setValue(name==null?"":name.getString());lastTool=tool.copy();
+      }
+      boolean empty=true;for(int i=0;i<5;i++)if(i!=3&&!menu.inputList().get(i).isEmpty())empty=false;
+      renameButton.active=WorkshopTool.data(tool)!=null&&empty;
+      nameField.setEditable(renameButton.active);
+   }
+   @Override protected void containerTick(){super.containerTick();syncName();}
+   @Override public boolean keyPressed(int key,int scan,int modifiers){
+      if(nameField.isFocused()&&key!=256){if(key==257||key==335){rename();return true;}return nameField.keyPressed(key,scan,modifiers)||nameField.canConsumeInput();}
+      return super.keyPressed(key,scan,modifiers);
    }
 
    protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
       int x = this.leftPos;
       int y = this.topPos;
       Gui.frame(g, x, y, this.imageWidth, this.imageHeight);
-      Gui.box(g, x + 8, y + 28, 166, 104, -1384507, -6651554);
-      Gui.box(g, x + 184, y + 28, 210, 202, -2109523, -6651554);
+      Gui.box(g, x + 8, y + 28, 166, 136, -1384507, -6651554);
+      Gui.box(g, x + 184, y + 28, 210, 232, -2109523, -6651554);
 
       for (Slot slot : ((StationMenu)this.menu).slots) {
          Gui.slot(g, x + slot.x, y + slot.y, slot.index == 0);
@@ -49,11 +83,21 @@ public class StationScreen extends AbstractContainerScreen<StationMenu> {
       Gui.text(g, this.font, Component.translatable("screen.wt_workshop.slot.result"), 138, 90, -10338273);
       Gui.text(g, this.font, ">", 116, 106, -10338273);
       Gui.text(g, this.font, this.playerInventoryTitle, 10, this.inventoryLabelY, -13161440);
+      Gui.text(g,font,Component.translatable("screen.wt_workshop.rename"),12,128,Gui.MUTED);
       ItemStack before = ((StationMenu)this.menu).tool();
       ItemStack after = ((StationMenu)this.menu).preview();
       ItemStack shown = WorkshopTool.data(after) != null ? after : before;
       StationLogic.Outcome outcome = StationLogic.compute(((StationMenu)this.menu).inputList(), ((StationMenu)this.menu).player().level());
       int px = 192;
+      if(comparison){
+         Gui.text(g,font,Component.translatable("screen.wt_workshop.compare.title"),px,37,Gui.ACCENT);
+         int cy=55;
+         for(var line:net.wtworkshop.station.StationComparison.lines(before,after)){
+            if(cy>199)break;cy=Gui.paragraph(g,font,line,px,cy,194,Gui.INK,212)+3;
+         }
+         Gui.text(g,font,Component.translatable("screen.wt_workshop.preview.hover"),px,216,Gui.MUTED);
+         return;
+      }
       Gui.text(g, this.font, Component.translatable("screen.wt_workshop.station.preview"), px, 37, -10338273);
       if (WorkshopTool.data(shown) == null) {
          Component hint = (Component)(outcome.message() != null ? outcome.message() : Component.translatable("screen.wt_workshop.station.hint"));
@@ -114,8 +158,8 @@ public class StationScreen extends AbstractContainerScreen<StationMenu> {
    public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
       super.render(g, mouseX, mouseY, partial);
       this.renderTooltip(g, mouseX, mouseY);
-      if(mouseX>=leftPos+184&&mouseX<leftPos+394&&mouseY>=topPos+145&&mouseY<topPos+230){
-         var outcome=StationLogic.compute(menu.inputList(),menu.player().level());var details=net.wtworkshop.station.StationDetails.lines(menu.inputList(),outcome);
+      if(mouseX>=leftPos+184&&mouseX<leftPos+394&&mouseY>=topPos+55&&mouseY<topPos+233){
+         var outcome=StationLogic.compute(menu.inputList(),menu.player().level());var details=comparison?net.wtworkshop.station.StationComparison.lines(menu.tool(),menu.preview()):net.wtworkshop.station.StationDetails.lines(menu.inputList(),outcome);
          if(!details.isEmpty())g.renderComponentTooltip(font,details,mouseX,mouseY);
       }
    }

@@ -69,16 +69,18 @@ public record ToolStats(
          double levelBonus = 1.0 + (double)data.level() * WorkshopConfig.levelBonus();
          double durability = (double)Materials.headDurability(headMat) * (emerald > 0 ? 1.5 : 1.0);
          durability *= (double)handle.durability() * (1.0 + (double)binding.durability()) * (double)type.durabilityScale;
-         durability *= 1.0 + 0.1 * (double)traits.getOrDefault(Trait.TANNED, 0);
          durability += (double)(diamond * 500);
          durability *= (netherite > 0 ? 1.2 : 1.0) * levelBonus;
          double speed = (double)(Materials.headSpeed(headMat) * handle.speed()) * (1.0 + (double)binding.speed()) * (double)type.speedScale;
          speed *= 1.0 + 0.2 * (double)data.modifierLevel(Modifier.HASTE);
-         speed *= 1.0 + 0.05 * (double)traits.getOrDefault(Trait.WAXED, 0);
          speed += (double)diamond * 0.5;
          speed *= (netherite > 0 ? 1.1 : 1.0) * levelBonus;
          double attack = (double)((type.baseAttack + head.attack() * type.attackScale) * handle.attack());
          attack += 0.75 * (double)data.modifierLevel(Modifier.SHARPNESS) + 0.5 * (double)diamond + 0.5 * (double)netherite;
+         durability *= Math.max(0.1, 1 + 0.10 * traits.getOrDefault(Trait.TEMPERED,0) + 0.10 * traits.getOrDefault(Trait.TANNED,0) - 0.05 * traits.getOrDefault(Trait.FLEXIBLE,0));
+         speed *= Math.max(0.1, 1 + 0.05 * traits.getOrDefault(Trait.FLEXIBLE,0) + 0.05 * traits.getOrDefault(Trait.WAXED,0) - 0.05 * traits.getOrDefault(Trait.BALANCED,0));
+         attack *= Math.max(0.1, 1 - 0.05 * traits.getOrDefault(Trait.TEMPERED,0));
+         float attackSpeed = type.attackSpeed + 0.15F * traits.getOrDefault(Trait.BALANCED,0) + 0.2F * traits.getOrDefault(Trait.LIGHTWEIGHT,0);
          int tierRank = rank(head.tier());
          if (emerald > 0) {
             tierRank = Math.max(tierRank, 2);
@@ -92,7 +94,7 @@ public record ToolStats(
             tierRank = 4;
          }
 
-         Tier tier = head.tier() == Tiers.GOLD && tierRank == 0 ? Tiers.GOLD : TIER_ORDER.get(tierRank);
+         Tier tier = (Tier)(head.tier() == Tiers.GOLD && tierRank == 0 ? Tiers.GOLD : (Tier)TIER_ORDER.get(tierRank));
          int level = Math.min(data.level(), WorkshopConfig.maxLevel());
          int upgrades = WorkshopConfig.baseUpgradeSlots() + level + traits.getOrDefault(Trait.ENHANCED, 0) + data.expansionTier()*WorkshopConfig.expansionUpgradeSlots();
          int abilities = WorkshopConfig.baseAbilitySlots() + (level >= 5 ? 1 : 0) + (level >= 10 ? 1 : 0) + (data.expansionTier()==3?WorkshopConfig.finalExpansionAbilitySlots():0);
@@ -116,7 +118,7 @@ public record ToolStats(
             Math.max(1, (int)Math.round(durability)),
             (float)speed,
             (float)attack,
-            type.attackSpeed + 0.2F * (float)traits.getOrDefault(Trait.LIGHTWEIGHT, 0),
+            attackSpeed,
             tier,
             Collections.unmodifiableMap(traits),
             upgrades,

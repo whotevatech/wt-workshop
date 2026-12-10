@@ -13,3 +13,5 @@ if(coords(out).length<3){let candidates=coords(mask).sort((a,b)=>Math.abs(a%32-t
 let id=name+'_'+styles[n];fs.writeFileSync(path.join(root,'textures/item/'+id+'.png'),u.encodePng(32,32,out));fs.writeFileSync(path.join(root,'models/item/modifier_layers/'+id+'.json'),JSON.stringify({parent:'minecraft:item/handheld',textures:{layer0:'wt_workshop:item/transparent',layer1:'wt_workshop:item/transparent',layer2:'wt_workshop:item/transparent',layer3:'wt_workshop:item/'+id}},null,2));report[name].push(coords(out).length);}
 let bp=path.join(root,'models/item/'+name+'.json'),base=JSON.parse(fs.readFileSync(bp));delete base.overrides;fs.writeFileSync(bp,JSON.stringify(base,null,2));for(let f=1;f<8;f++)for(let [dir,ext]of [['models','json'],['textures','png']]){let p=path.join(root,dir+'/item/'+name+'_modifier_'+f+'.'+ext);if(fs.existsSync(p))fs.unlinkSync(p);}}
 fs.writeFileSync(path.join(__dirname,'../art-source/modifier-overlay-counts.json'),JSON.stringify(report,null,2));console.log(report);
+// Keep the reviewed final artwork after procedural regeneration.
+require('./apply-approved-artwork.cjs').apply();

@@ -94,12 +94,12 @@ public class StationMenu extends AbstractContainerMenu {
 
       for (int row = 0; row < 3; row++) {
          for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col + row * 9 + 9, 10 + col * 18, 152 + row * 18));
+            this.addSlot(new Slot(inventory, col + row * 9 + 9, 10 + col * 18, 182 + row * 18));
          }
       }
 
       for (int col = 0; col < 9; col++) {
-         this.addSlot(new Slot(inventory, col, 10 + col * 18, 210));
+         this.addSlot(new Slot(inventory, col, 10 + col * 18, 240));
       }
    }
 
@@ -111,6 +111,13 @@ public class StationMenu extends AbstractContainerMenu {
       }
 
       return list;
+   }
+
+   public boolean renameTool(String name) {
+      if (player.level().isClientSide || name.length()>128) return false;
+      for (int i=0;i<5;i++) if(i!=3 && !inputs.getItem(i).isEmpty()) return false;
+      if(!StationNaming.rename(tool(),name)) return false;
+      inputs.setChanged(); broadcastChanges(); return true;
    }
 
    public ItemStack tool() {

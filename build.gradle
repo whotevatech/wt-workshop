@@ -1,5 +1,5 @@
 plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.148' }
-version = '0.7.1-beta.1'
+version = '0.8.2-beta.1'
 group = 'net.wtworkshop'
 base { archivesName = 'wt-workshop' }
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
@@ -20,7 +20,7 @@ dependencies {
 if(project.hasProperty('questModsDir')) dependencies { runtimeOnly fileTree(dir:project.property('questModsDir'),include:['architectury-*.jar','ftb-library-neoforge-*.jar','ftb-teams-neoforge-*.jar','ftb-quests-neoforge-*.jar','ftb-filter-system-neoforge-*.jar']) }
 
 sourceSets { beeAddon { java.srcDir 'beeblock-addon/src/main/java'; resources.srcDir 'beeblock-addon/src/main/resources'; compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath; runtimeClasspath += sourceSets.main.runtimeClasspath } }
-tasks.register('beeAddonJar',Jar) { dependsOn tasks.named('beeAddonClasses'); archiveBaseName='wt-beeblock-workshop'; archiveVersion='0.1.0-beta.1'; from sourceSets.beeAddon.output; exclude('net/wtworkshop/beeblock/gametest/**') }
+tasks.register('beeAddonJar',Jar) { dependsOn tasks.named('beeAddonClasses'); archiveBaseName='wt-beeblock-workshop'; archiveVersion='0.2.1-beta.1'; from sourceSets.beeAddon.output; exclude('net/wtworkshop/beeblock/gametest/**') }
 tasks.named('build') { dependsOn tasks.named('beeAddonJar') }
 if(project.hasProperty('withBeeAddon')) neoForge.mods { wt_beeblock_workshop { sourceSet sourceSets.beeAddon } }
 

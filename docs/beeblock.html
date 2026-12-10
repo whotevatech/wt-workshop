@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WT BeeBlock Workshop – wax and honey modifiers</title>
-<meta name="description" content="WT BeeBlock Workshop: an optional WT Workshop addon adding Waxed durability protection and Honeybound slowing hits, using honeycomb, honey and bee-mod ingredients.">
+<meta name="description" content="WT BeeBlock Workshop: an optional WT Workshop addon adding Waxed and Propolis Seal durability protection, Honeybound slowing hits and Royal Renewal self-repair, using honey, wax and bee-mod ingredients.">
 <meta property="og:title" content="WT BeeBlock Workshop">
 <meta property="og:image" content="img/icon-beeblock.png">
 <link rel="icon" href="img/icon-beeblock.png">
@@ -22,6 +22,8 @@
       <a href="index.html">Base mod</a>
       <a href="#waxed">Waxed</a>
       <a href="#honeybound">Honeybound</a>
+      <a href="#propolis">Propolis Seal</a>
+      <a href="#royal">Royal Renewal</a>
       <a href="#config">Config</a>
     </div>
   </div>
@@ -33,10 +35,10 @@
     <div>
       <h1>WT BeeBlock Workshop</h1>
       <p class="tag">A little help from the hive.</p>
-      <p>An optional addon for <a href="index.html">WT Workshop</a> with two configurable modifiers made from wax and honey. Each has its own look on the tool, station previews and recipe-viewer pages. No new blocks or bees, and vanilla ingredients work, so it fits any pack.</p>
+      <p>An optional addon for <a href="index.html">WT Workshop</a> with four configurable modifiers made from wax, honey, propolis and royal jelly. Each has its own look on the tool, station previews and recipe-viewer pages. No new blocks or bees, and vanilla ingredients work, so it fits any pack.</p>
       <div class="badges">
-        <span class="badge beta">Public beta 0.1.0</span>
-        <span class="badge">Needs WT Workshop 0.7.x</span>
+        <span class="badge beta">Public beta 0.2.1</span>
+        <span class="badge">Needs WT Workshop 0.8.1+</span>
         <span class="badge">Minecraft 1.21.1</span>
         <span class="badge">NeoForge</span>
         <span class="badge">MIT</span>
@@ -95,20 +97,54 @@
   </div>
 </section>
 
+<section id="propolis">
+  <div class="wrap">
+    <h2>Propolis Seal</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Ingredients</h3>
+        <p><b>8 per level</b>, in any mix: vanilla Magma Cream or Forestry Propolis (including sticky).</p>
+        <p>Each level uses <b>one upgrade slot</b>. Up to level II. Any tool.</p>
+      </div>
+      <div class="card">
+        <h3>Effect</h3>
+        <p>Each level prevents <b>8% of remaining wear</b>. It stacks with Waxed, Reinforced and material traits under the same 90% cap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="royal">
+  <div class="wrap">
+    <h2>Royal Renewal</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Ingredients</h3>
+        <p><b>4</b> in any mix: vanilla Glistering Melon Slices or Forestry Royal Jelly.</p>
+        <p>Uses <b>one ability slot</b>. One level. Any tool.</p>
+      </div>
+      <div class="card">
+        <h3>Effect</h3>
+        <p>While your food is at least 18/20, repairs <b>1 durability every 5 seconds</b> on one held tool (main hand first), costing a little food exhaustion each time. Survival and adventure only.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="config">
   <div class="wrap">
     <h2>Fits your pack</h2>
     <div class="grid two">
       <div class="card">
         <h3>Config</h3>
-        <p><code>serverconfig/wt_beeblock_workshop-server.toml</code> controls max levels, wax protection, honey duration, cooldown and PvP. Max level 0 turns a modifier off without wiping existing tools.</p>
+        <p><code>serverconfig/wt_beeblock_workshop-server.toml</code> controls max levels, wax and propolis protection, honey duration, cooldown, PvP, and Royal Renewal interval, repair amount and food cost. Max level 0 turns a modifier off without wiping existing tools.</p>
       </div>
       <div class="card">
         <h3>Ingredient tags</h3>
-        <p><code>wt_beeblock_workshop:wax</code> and <code>wt_beeblock_workshop:honey</code>. Forestry and Productive Bees entries are optional and simply ignored when those mods aren't installed.</p>
+        <p><code>wt_beeblock_workshop:wax</code>, <code>honey</code>, <code>propolis</code> and <code>royal_jelly</code>. Forestry and Productive Bees entries are optional and simply ignored when those mods aren't installed.</p>
       </div>
     </div>
-    <p class="note"><strong>Install:</strong> WT Workshop 0.7.x plus this addon, on client and server. The addon source lives in <a href="https://github.com/whotevatech/wt-workshop/tree/main/beeblock-addon">beeblock-addon/</a> and is the worked example for the <a href="https://github.com/whotevatech/wt-workshop/blob/main/ADDON-API.md">addon API</a>.</p>
+    <p class="note"><strong>Install:</strong> WT Workshop 0.8.1 or newer 0.8.x plus this addon, on client and server. The addon source lives in <a href="https://github.com/whotevatech/wt-workshop/tree/main/beeblock-addon">beeblock-addon/</a> and is the worked example for the <a href="https://github.com/whotevatech/wt-workshop/blob/main/ADDON-API.md">addon API</a>.</p>
   </div>
 </section>
 

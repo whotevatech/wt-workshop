@@ -19,14 +19,15 @@ public class StationBlock extends Block {
 
 
    private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(
-      Block.box(0,12,0,16,14,16),
-      Block.box(1,0,1,4,12,4), Block.box(12,0,1,15,12,4),
-      Block.box(1,0,12,4,12,15), Block.box(12,0,12,15,12,15),
-      Block.box(2,10,2,14,12,4),Block.box(2,10,12,14,12,14),
-      Block.box(2,10,2,4,12,14),Block.box(12,10,2,14,12,14),
-      Block.box(2,3,2,14,4,4),Block.box(2,3,12,14,4,14),
-      Block.box(10,14,4,14,16,10),Block.box(8,14,5,10,15,9)
-   );
+   Block.box(0,12,0,16,14,16),
+   Block.box(1,0,1,4,12,4), Block.box(12,0,1,15,12,4),
+   Block.box(1,0,12,4,12,15), Block.box(12,0,12,15,12,15),
+   Block.box(2,10,2,14,12,4),Block.box(2,10,12,14,12,14),
+   Block.box(2,10,2,4,12,14),Block.box(12,10,2,14,12,14),
+   Block.box(2,3,2,14,4,4),Block.box(2,3,12,14,4,14),
+   Block.box(8,14,3.5,14,16,9.5), // base plate + both jaws
+   Block.box(5.25,14.875,3.5,9,15.625,9.5) // screw + T-handle
+);
    @Override protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context){return SHAPE;}
 
    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {

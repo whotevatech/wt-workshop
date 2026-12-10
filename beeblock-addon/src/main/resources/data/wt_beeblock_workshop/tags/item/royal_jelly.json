@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "forestry:royal_jelly",
+      "required": false
+    },
+    "minecraft:glistering_melon_slice"
+  ]
+}

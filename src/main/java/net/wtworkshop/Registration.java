@@ -57,6 +57,7 @@ import net.wtworkshop.tool.WorkshopTool;
 public final class Registration {
    public static final String ID = "wt_workshop";
    public static final Items ITEMS = DeferredRegister.createItems("wt_workshop");
+   public static final DeferredItem<net.wtworkshop.part.GuideItem> GUIDE = ITEMS.register("workshop_guide", net.wtworkshop.part.GuideItem::new);
    public static final Blocks BLOCKS = DeferredRegister.createBlocks("wt_workshop");
    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "wt_workshop");
    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "wt_workshop");
@@ -203,6 +204,7 @@ public final class Registration {
                .icon(() -> WorkshopTool.create(ToolType.PICKAXE, ToolData.of("diamond", "wood", "leather")))
                .displayItems(
                   (params, out) -> {
+                     out.accept(GUIDE.get());
                      out.accept((ItemLike)TOOL_STATION_ITEM.get());
                      out.accept((ItemLike)PART_BUILDER_ITEM.get());
                      out.accept((ItemLike)SMELTERY_ITEM.get());
