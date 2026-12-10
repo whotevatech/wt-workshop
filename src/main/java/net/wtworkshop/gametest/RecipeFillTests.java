@@ -28,7 +28,7 @@ import net.wtworkshop.tool.WorkshopTool;
 public final class RecipeFillTests {
    private static ViewerRecipes.Display find(GameTestHelper h, ViewerRecipes.Kind kind, String idPart) {
       return ViewerRecipes.build(h.getLevel()).stream()
-         .filter(d -> d.kind() == kind && d.id().getPath().contains(idPart)).findFirst().orElseThrow();
+         .filter(d -> d.kind() == kind && d.id().getPath().endsWith(idPart)).findFirst().orElseThrow();
    }
 
    private static int count(net.minecraft.world.entity.player.Player p, net.minecraft.world.item.Item item) {

@@ -18,7 +18,8 @@ Build tools from parts, melt and cast metals in a Smeltery, and level your tools
 ## Features
 
 - **Eight tools:** pickaxe, axe, shovel, hoe, sword, hammer (3×3), excavator (3×3) and broad axe (fells natural trees).
-- **13 materials with traits:** wood, stone, flint, bone, bamboo, blaze, copper, iron, gold, rose gold, amethyst bronze, diamond and netherite, plus string, leather, honeycomb and chain bindings.
+- **Bows, crossbows and arrows (0.9):** modular ranged weapons whose draw time, arrow speed and power come from their parts, plus custom arrows built from a head, shaft and fletching. Multishot, Piercing and Infinity modifiers.
+- **13 materials with traits:** wood, stone, flint, bone, bamboo, blaze, copper, iron, gold, rose gold, amethyst bronze, diamond and netherite, plus string, leather, honeycomb, chain and feather bindings.
 - **Part Builder:** carves reusable patterns and makes non-metal parts.
 - **Smeltery:** melts ores (×2), mixes alloys, and casts metal parts with gold casts. Works with hoppers.
 - **Tool Station:** assembles tools, swaps parts, repairs, renames and adds modifiers, showing an exact before/after preview and a part comparison first.
@@ -32,8 +33,8 @@ Full player guide: **https://whotevatech.github.io/wt-workshop/**
 
 | File | What it is |
 |---|---|
-| `wt-workshop-0.8.4-beta.1.jar` | The mod. Install on client and server. |
-| `wt-beeblock-workshop-0.2.2-beta.1.jar` | Optional [BeeBlock addon](https://whotevatech.github.io/wt-workshop/beeblock.html) (Waxed, Honeybound, Propolis Seal and Royal Renewal). Needs WT Workshop 0.8.1 or newer 0.8.x. |
+| `wt-workshop-0.9.0-beta.1.jar` | The mod. Install on client and server. |
+| `wt-beeblock-workshop-0.3.0-beta.1.jar` | Optional [BeeBlock addon](https://whotevatech.github.io/wt-workshop/beeblock.html) (Waxed, Honeybound, Propolis Seal and Royal Renewal). Needs WT Workshop 0.9.x. |
 
 Requires Minecraft 1.21.1, NeoForge 21.1.209 or newer, and Java 21. Get them from CurseForge ([WT Workshop](https://www.curseforge.com/minecraft/mc-mods/wt-workshop), [WT BeeBlock Workshop](https://www.curseforge.com/minecraft/mc-mods/wt-beeblock-workshop), where the app installs WT Workshop for the addon automatically) or from GitHub [Releases](https://github.com/whotevatech/wt-workshop/releases).
 

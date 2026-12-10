@@ -31,7 +31,7 @@ public final class WorkshopJei implements IModPlugin {
   catch(NoSuchMethodException olderJei){r.register(MOLTEN,values,new MoltenHelper(),new MoltenRenderer());}
   catch(ReflectiveOperationException failure){throw new IllegalStateException("Could not register molten workshop ingredients",failure);}
  }
- @Override public void registerItemSubtypes(ISubtypeRegistration r){if(nativeEmi())return;for(var p:Registration.PARTS.values())r.registerSubtypeInterpreter(p.get(),(IIngredientSubtypeInterpreter<ItemStack>)(stack,context)->stack.getOrDefault(Registration.PART_MATERIAL.get(),""));}
+ @Override public void registerItemSubtypes(ISubtypeRegistration r){if(nativeEmi())return;for(var p:Registration.PARTS.values())r.registerSubtypeInterpreter(p.get(),(IIngredientSubtypeInterpreter<ItemStack>)(stack,context)->stack.getOrDefault(Registration.PART_MATERIAL.get(),""));r.registerSubtypeInterpreter(Registration.ARROW.get(),(IIngredientSubtypeInterpreter<ItemStack>)(stack,context)->String.valueOf(stack.get(Registration.ARROW_DATA.get())));}
  @Override public void registerCategories(IRecipeCategoryRegistration r){
   TYPES.clear();if(nativeEmi())return;
   for(var kind:ViewerRecipes.Kind.values()){var type=RecipeType.create("wt_workshop",kind.id(),ViewerRecipes.Display.class);TYPES.put(kind,type);r.addRecipeCategories(new Category(kind,type,r.getJeiHelpers().getGuiHelper()));}

@@ -98,6 +98,21 @@ public class StationScreen extends AbstractContainerScreen<StationMenu> {
          return;
       }
       Gui.text(g, this.font, Component.translatable("screen.wt_workshop.station.preview"), px, 37, -10338273);
+      if (net.wtworkshop.tool.WorkshopArrowItem.data(after) != null) {
+         var arrow = net.wtworkshop.tool.WorkshopArrowItem.stats(after);
+         Gui.text(g, this.font, this.font.plainSubstrByWidth(after.getCount() + " × " + after.getHoverName().getString(), 194), px, 51, -13161440);
+         int y = 68;
+         for (var line : List.of(
+               Component.translatable("stat.wt_workshop.arrow_damage").append(": " + Text.number(arrow.damage())),
+               Component.translatable("stat.wt_workshop.arrow_speed").append(": ×" + Text.number(arrow.velocity())),
+               Component.translatable("stat.wt_workshop.arrow_spread").append(": ×" + Text.number(arrow.spread())))) {
+            Gui.text(g, this.font, line, px, y, -13161440);
+            y += 11;
+         }
+         g.fill(px, y + 2, 394, y + 3, -11445673);
+         Gui.paragraph(g, this.font, Component.translatable("screen.wt_workshop.station.arrow_tip"), px, y + 10, 194, -9412532, 210);
+         return;
+      }
       if (WorkshopTool.data(shown) == null) {
          Component hint = (outcome.message() != null ? outcome.message() : Component.translatable("screen.wt_workshop.station.hint"));
          int y = Gui.paragraph(g, this.font, hint, px, 55, 194, outcome.message() != null ? -6670292 : -9412532, 210);
@@ -140,8 +155,16 @@ public class StationScreen extends AbstractContainerScreen<StationMenu> {
             a == null ? "--" : after.getMaxDamage() - after.getDamageValue() + ""
          )
       );
+      var type = after.getItem() instanceof net.wtworkshop.tool.ModularTool m ? m.toolType()
+         : before.getItem() instanceof net.wtworkshop.tool.ModularTool m2 ? m2.toolType() : null;
+      if (type != null && type.isRanged()) {
+         rows.add(this.row(type == net.wtworkshop.tool.ToolType.CROSSBOW ? "charge_time" : "draw_time", b == null ? "--" : Text.number(b.drawTicks() / 20.0) + "s", a == null ? "--" : Text.number(a.drawTicks() / 20.0) + "s"));
+         rows.add(this.row("projectile_speed", b == null ? "--" : Text.number(b.velocity()), a == null ? "--" : Text.number(a.velocity())));
+         rows.add(this.row("projectile_damage", b == null ? "--" : "×" + Text.number(b.power()), a == null ? "--" : "×" + Text.number(a.power())));
+      } else {
       rows.add(this.row("mining_speed", b == null ? "--" : Text.number((double)b.speed()), a == null ? "--" : Text.number((double)a.speed())));
       rows.add(this.row("attack", b == null ? "--" : Text.number((double)(b.attack() + 1.0F)), a == null ? "--" : Text.number((double)(a.attack() + 1.0F))));
+      }
       rows.add(this.row("upgrades", b == null ? "--" : b.usedUpgrades() + "/" + b.upgradeSlots(), a == null ? "--" : a.usedUpgrades() + "/" + a.upgradeSlots()));
       rows.add(
          this.row("abilities", b == null ? "--" : b.usedAbilities() + "/" + b.abilitySlots(), a == null ? "--" : a.usedAbilities() + "/" + a.abilitySlots())

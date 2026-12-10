@@ -23,11 +23,14 @@ public record ToolStats(
    int upgradeSlots,
    int abilitySlots,
    int usedUpgrades,
-   int usedAbilities
+   int usedAbilities,
+   float drawTicks,
+   float velocity,
+   float power
 ) {
    private static final List<Tiers> TIER_ORDER = List.of(Tiers.WOOD, Tiers.STONE, Tiers.IRON, Tiers.DIAMOND, Tiers.NETHERITE);
    private static final Map<ToolType, Map<ToolData, ToolStats>> CACHE = new EnumMap<>(ToolType.class);
-   public static final ToolStats BROKEN_DATA = new ToolStats(1, 1.0F, 0.0F, 0.0F, Tiers.WOOD, Map.of(), 0, 0, 0, 0);
+   public static final ToolStats BROKEN_DATA = new ToolStats(1, 1.0F, 0.0F, 0.0F, Tiers.WOOD, Map.of(), 0, 0, 0, 0, 0.0F, 0.0F, 0.0F);
 
    public static synchronized ToolStats of(ToolType type, ToolData data) {
       return CACHE.computeIfAbsent(type, t -> Collections.synchronizedMap(new WeakHashMap<>())).computeIfAbsent(data, d -> compute(type, d));
@@ -81,6 +84,27 @@ public record ToolStats(
          speed *= Math.max(0.1, 1 + 0.05 * traits.getOrDefault(Trait.FLEXIBLE,0) + 0.05 * traits.getOrDefault(Trait.HONEYED,0) - 0.05 * traits.getOrDefault(Trait.BALANCED,0));
          attack *= Math.max(0.1, 1 - 0.05 * traits.getOrDefault(Trait.TEMPERED,0));
          float attackSpeed = type.attackSpeed + 0.15F * traits.getOrDefault(Trait.BALANCED,0) + 0.2F * traits.getOrDefault(Trait.LIGHTWEIGHT,0);
+         // Ranged weapons: limb (head) sets power and pull weight, grip (handle) and string (binding) tune the draw.
+         float drawTicks = 0.0F;
+         float velocity = 0.0F;
+         float power = 0.0F;
+         if (type.isRanged()) {
+            double traitSpeed = Math.max(0.1, 1 + 0.05 * traits.getOrDefault(Trait.FLEXIBLE,0) + 0.05 * traits.getOrDefault(Trait.HONEYED,0) - 0.05 * traits.getOrDefault(Trait.BALANCED,0));
+            int haste = data.modifierLevel(Modifier.HASTE);
+            if (type == ToolType.CROSSBOW) {
+               drawTicks = 25 - 5 * Math.min(3, (haste + 1) / 2);
+            } else {
+               double draw = 20.0 * (0.8 + 0.1 * head.attack()) / handle.speed() / (1.0 + binding.speed()) / (1.0 + 0.15 * haste) / traitSpeed / levelBonus;
+               drawTicks = (float)Math.max(5.0, draw);
+            }
+
+            velocity = (float)((type == ToolType.CROSSBOW ? 3.0 : 2.6) + 0.1 * head.attack() + 0.1 * diamond + 0.1 * netherite);
+            power = (float)((1.0 + 0.1 * head.attack() * handle.attack() + 0.1 * data.modifierLevel(Modifier.SHARPNESS) + 0.05 * diamond + 0.1 * netherite)
+               * Math.max(0.1, 1 - 0.05 * traits.getOrDefault(Trait.TEMPERED,0)));
+            attack = 0.0;
+            speed = 0.0;
+         }
+
          int tierRank = rank(head.tier());
          if (emerald > 0) {
             tierRank = Math.max(tierRank, 2);
@@ -124,7 +148,10 @@ public record ToolStats(
             upgrades,
             abilities,
             usedUpgrades,
-            usedAbilities
+            usedAbilities,
+            drawTicks,
+            velocity,
+            power
          );
       }
    }

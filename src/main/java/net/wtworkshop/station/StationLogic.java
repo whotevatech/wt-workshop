@@ -11,6 +11,7 @@ import net.wtworkshop.material.PartRole;
 import net.wtworkshop.material.ToolMaterial;
 import net.wtworkshop.part.PartItem;
 import net.wtworkshop.part.PartType;
+import net.wtworkshop.tool.ModularTool;
 import net.wtworkshop.tool.Modifier;
 import net.wtworkshop.tool.ToolData;
 import net.wtworkshop.tool.ToolStats;
@@ -52,8 +53,8 @@ public final class StationLogic {
 
             yield false;
          }
-         case 3 -> stack.getItem() instanceof WorkshopTool;
-         case 4 -> !(stack.getItem() instanceof PartItem) && !(stack.getItem() instanceof WorkshopTool);
+         case 3 -> stack.getItem() instanceof ModularTool;
+         case 4 -> !(stack.getItem() instanceof PartItem) && !(stack.getItem() instanceof ModularTool);
          default -> false;
       };
    }
@@ -82,8 +83,8 @@ public final class StationLogic {
             } else if (others > 1) {
                return StationLogic.Outcome.fail("one_at_a_time");
             } else {
-               WorkshopTool item = (WorkshopTool)tool.getItem();
-               return slot == 4 ? material(tool, item.type, data, in.get(4), level) : swapPart(tool, item.type, data, in.get(slot));
+               ToolType toolType = ((ModularTool)tool.getItem()).toolType();
+               return slot == 4 ? material(tool, toolType, data, in.get(4), level) : swapPart(tool, toolType, data, in.get(slot));
             }
          }
       }
@@ -102,6 +103,10 @@ public final class StationLogic {
             PartItem h = (PartItem)head.getItem();
             PartItem g = (PartItem)handle.getItem();
             PartItem b = (PartItem)binding.getItem();
+            if (h.type == PartType.ARROW_HEAD && g.type == PartType.ARROW_SHAFT && b.type == PartType.FLETCHING) {
+               return assembleArrows(head, handle, binding);
+            }
+
             ToolType type = ToolType.forParts(List.of(h.type, g.type, b.type));
             if (type == null) {
                return StationLogic.Outcome.fail("no_tool_for_parts");
@@ -123,6 +128,18 @@ public final class StationLogic {
       }
    }
 
+   private static StationLogic.Outcome assembleArrows(ItemStack head, ItemStack shaft, ItemStack fletching) {
+      ToolMaterial hm = PartItem.material(head);
+      ToolMaterial sm = PartItem.material(shaft);
+      ToolMaterial fm = PartItem.material(fletching);
+      if (!PartType.ARROW_HEAD.accepts(hm) || !PartType.ARROW_SHAFT.accepts(sm) || !PartType.FLETCHING.accepts(fm)) {
+         return StationLogic.Outcome.fail("unknown_material");
+      }
+
+      ItemStack out = net.wtworkshop.tool.WorkshopArrowItem.create(new net.wtworkshop.tool.ArrowData(hm.id(), sm.id(), fm.id()), net.wtworkshop.tool.WorkshopArrowItem.PER_CRAFT);
+      return new StationLogic.Outcome(out, new int[]{1, 1, 1, 0, 0}, Component.translatable("station.wt_workshop.assemble", out.getHoverName()));
+   }
+
    private static StationLogic.Outcome swapPart(ItemStack tool, ToolType type, ToolData data, ItemStack part) {
       PartItem p = (PartItem)part.getItem();
       PartRole role = p.type.role;
@@ -131,7 +148,7 @@ public final class StationLogic {
          return StationLogic.Outcome.fail("wrong_part", expected.displayName());
       } else {
          ToolMaterial m = PartItem.material(part);
-         if (m != null && m.supports(role)) {
+         if (p.type.accepts(m)) {
             if (m.id().equals(data.materialId(role))) {
                return StationLogic.Outcome.fail("same_part");
             } else {

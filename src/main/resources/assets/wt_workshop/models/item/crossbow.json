@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "textures": {
+    "layer0": "wt_workshop:item/crossbow_handle",
+    "layer1": "wt_workshop:item/crossbow_head",
+    "layer2": "wt_workshop:item/crossbow_binding"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "pulling": 1
+      },
+      "model": "wt_workshop:item/crossbow_pulling_0"
+    },
+    {
+      "predicate": {
+        "pulling": 1,
+        "pull": 0.58
+      },
+      "model": "wt_workshop:item/crossbow_pulling_1"
+    },
+    {
+      "predicate": {
+        "pulling": 1,
+        "pull": 1.0
+      },
+      "model": "wt_workshop:item/crossbow_pulling_2"
+    },
+    {
+      "predicate": {
+        "charged": 1
+      },
+      "model": "wt_workshop:item/crossbow_arrow"
+    },
+    {
+      "predicate": {
+        "charged": 1,
+        "firework": 1
+      },
+      "model": "wt_workshop:item/crossbow_firework"
+    }
+  ]
+}

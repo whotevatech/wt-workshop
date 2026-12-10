@@ -104,6 +104,22 @@ public final class Materials {
       ToolMaterial.builder("chain", 9081763).binding(0.1F, 0.0F).trait(PartRole.BINDING, Trait.REINFORCED, 1).build()
    );
 
+   /** Feathers only make arrow fletchings. Fast, accurate arrows. */
+   public static final ToolMaterial FEATHER = register(ToolMaterial.builder("feather", 15922926).binding(0.0F, 0.1F).build());
+
+   /** Materials that can be twisted into a bowstring. Addons may add their own ids. */
+   public static final java.util.Set<String> BOWSTRING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+   /** Materials that make arrow fletchings. */
+   public static final java.util.Set<String> FLETCHING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+   /** Materials too flimsy for tool bindings and guards. */
+   public static final java.util.Set<String> FLETCHING_ONLY = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+   static {
+      BOWSTRING.addAll(java.util.List.of("string", "leather"));
+      FLETCHING.addAll(java.util.List.of("feather", "leather", "string"));
+      FLETCHING_ONLY.add("feather");
+   }
+
    private Materials() {
    }
 

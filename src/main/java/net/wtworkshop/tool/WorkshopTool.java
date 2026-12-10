@@ -48,11 +48,8 @@ import net.wtworkshop.part.PartItem;
 import net.wtworkshop.util.Text;
 import org.jetbrains.annotations.Nullable;
 
-public class WorkshopTool extends Item {
+public class WorkshopTool extends Item implements ModularTool {
    public final ToolType type;
-   private static final List<ResourceKey<Enchantment>> VIRTUAL = List.of(
-      Enchantments.FORTUNE, Enchantments.LOOTING, Enchantments.SILK_TOUCH, Enchantments.FIRE_ASPECT, Enchantments.KNOCKBACK
-   );
 
    public WorkshopTool(ToolType type) {
       super(new Properties().durability(1));
@@ -74,7 +71,7 @@ public class WorkshopTool extends Item {
    @Nullable
    public static ToolStats stats(ItemStack stack) {
       ToolData d = data(stack);
-      return d != null && stack.getItem() instanceof WorkshopTool tool ? ToolStats.of(tool.type, d) : null;
+      return d != null && stack.getItem() instanceof ModularTool tool ? ToolStats.of(tool.toolType(), d) : null;
    }
 
    public static boolean usable(ItemStack stack) {
@@ -89,30 +86,11 @@ public class WorkshopTool extends Item {
    }
 
    public int getMaxDamage(ItemStack stack) {
-      ToolStats s = stats(stack);
-      return s == null ? 1 : s.durability();
+      return ToolItemLogic.maxDamage(stack);
    }
 
    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
-      ToolData d = data(stack);
-      if (d == null) {
-         return 0;
-      } else {
-         if (entity != null && amount > 0) {
-            float spare = ToolStats.of(this.type, d).spareChance(d);
-            int kept = 0;
-
-            for (int i = 0; i < amount; i++) {
-               if (entity.getRandom().nextFloat() < spare) {
-                  kept++;
-               }
-            }
-
-            amount -= kept;
-         }
-
-         return Math.max(0, Math.min(amount, stack.getMaxDamage() - 1 - stack.getDamageValue()));
-      }
+      return ToolItemLogic.damageItem(this.type, stack, amount, entity);
    }
 
    public boolean isRepairable(ItemStack stack) {
@@ -238,56 +216,16 @@ public class WorkshopTool extends Item {
       return false;
    }
 
-   private int virtualLevel(ToolData d, ResourceKey<Enchantment> key) {
-      if (key == Enchantments.FORTUNE) {
-         return this.type.isMelee() ? 0 : d.modifierLevel(Modifier.LUCK);
-      } else if (key == Enchantments.LOOTING) {
-         return d.modifierLevel(Modifier.LUCK);
-      } else if (key == Enchantments.SILK_TOUCH) {
-         return d.modifierLevel(Modifier.SILKY);
-      } else if (key == Enchantments.FIRE_ASPECT) {
-         return d.modifierLevel(Modifier.FIERY);
-      } else {
-         return key == Enchantments.KNOCKBACK ? d.modifierLevel(Modifier.KNOCKBACK) : 0;
-      }
-   }
-
    public int getEnchantmentLevel(ItemStack stack, Holder<Enchantment> enchantment) {
-      ToolData d = data(stack);
-      if (d != null && usable(stack)) {
-         for (ResourceKey<Enchantment> key : VIRTUAL) {
-            if (enchantment.is(key)) {
-               return this.virtualLevel(d, key);
-            }
-         }
-
-         return 0;
-      } else {
-         return 0;
-      }
+      return ToolItemLogic.enchantmentLevel(this.type, stack, enchantment);
    }
 
    public ItemEnchantments getAllEnchantments(ItemStack stack, RegistryLookup<Enchantment> lookup) {
-      ToolData d = data(stack);
-      if (d != null && usable(stack)) {
-         Mutable out = new Mutable(ItemEnchantments.EMPTY);
-
-         for (ResourceKey<Enchantment> key : VIRTUAL) {
-            int level = this.virtualLevel(d, key);
-            if (level > 0) {
-               lookup.get(key).ifPresent(h -> out.set(h, level));
-            }
-         }
-
-         return out.toImmutable();
-      } else {
-         return ItemEnchantments.EMPTY;
-      }
+      return ToolItemLogic.allEnchantments(this.type, stack, lookup);
    }
 
    public boolean canBeHurtBy(ItemStack stack, DamageSource source) {
-      ToolData d = data(stack);
-      return d != null && source.is(DamageTypeTags.IS_FIRE) && ToolStats.of(this.type, d).fireproof(d) ? false : super.canBeHurtBy(stack, source);
+      return !ToolItemLogic.fireproofAgainst(this.type, stack, source) && super.canBeHurtBy(stack, source);
    }
 
    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
@@ -303,23 +241,7 @@ public class WorkshopTool extends Item {
          if (!stack.has(Registration.TOOL_DATA.get())) {
             this.migrateLegacy(stack);
          } else {
-            ToolStats s = stats(stack);
-            boolean fireproof = s != null && s.fireproof(data(stack));
-            if (fireproof != stack.has(DataComponents.FIRE_RESISTANT)) {
-               if (fireproof) {
-                  stack.set(DataComponents.FIRE_RESISTANT, Unit.INSTANCE);
-               } else {
-                  stack.remove(DataComponents.FIRE_RESISTANT);
-               }
-            }
-
-            if (s != null
-               && s.trait(Trait.ECOLOGICAL) > 0
-               && stack.isDamaged()
-               && level.getGameTime() % 200L == (long)slot * 7L % 200L
-               && level.random.nextInt(3) < s.trait(Trait.ECOLOGICAL)) {
-               stack.setDamageValue(stack.getDamageValue() - 1);
-            }
+            ToolItemLogic.inventoryTick(stack, level, slot);
          }
       }
    }
@@ -371,79 +293,15 @@ public class WorkshopTool extends Item {
    }
 
    public Component getName(ItemStack stack) {
-      ToolData d = data(stack);
-      ToolMaterial head = d == null ? null : d.material(PartRole.HEAD);
-      return (head == null
-         ? super.getName(stack)
-         : Component.translatable("item.wt_workshop.tool_with_material", head.displayName(), super.getName(stack)));
+      return ToolItemLogic.name(stack, super.getName(stack));
    }
 
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-      ToolData d = data(stack);
-      if (d == null) {
-         lines.add(Component.translatable("tooltip.wt_workshop.tool.unassembled").withStyle(ChatFormatting.GRAY));
-      } else {
-         ToolStats s = ToolStats.of(this.type, d);
-         if (!usable(stack)) {
-            lines.add(Component.translatable("tooltip.wt_workshop.tool.worn").withStyle(ChatFormatting.RED));
-         }
+      ToolItemLogic.hoverText(this.type, stack, lines);
+   }
 
-         int maxLevel = WorkshopConfig.maxLevel();
-         Component xp = d.level() >= maxLevel
-            ? Component.translatable("tooltip.wt_workshop.tool.max_level")
-            : Component.literal(d.xp() + " / " + ToolLeveling.xpNeeded(d.level()));
-         lines.add(Component.translatable("tooltip.wt_workshop.tool.level", d.level(), xp).withStyle(ChatFormatting.AQUA));
-         lines.add(Text.stat("durability", stack.getMaxDamage() - stack.getDamageValue() + " / " + stack.getMaxDamage()));
-         if (this.type != ToolType.SWORD) {
-            lines.add(Text.stat("mining_speed", Text.number((double)s.speed())));
-         }
-
-         lines.add(Text.stat("tier", PartItem.tierName(s.tier())));
-         lines.add(
-            Component.translatable("tooltip.wt_workshop.tool.slots", s.freeUpgrades(), s.upgradeSlots(), s.freeAbilities(), s.abilitySlots())
-               .withStyle(ChatFormatting.GOLD)
-         );
-         lines.add(Component.translatable("tooltip.wt_workshop.expansion_count",d.expansionTier()).withStyle(ChatFormatting.GOLD));
-         boolean details = Text.shiftDown();
-
-         for (Modifier m : Modifier.values()) {
-            int level = d.modifierLevel(m);
-            int progress = d.progressOf(m);
-            if (level > 0) {
-               lines.add(m.displayName(level));
-               if (details) {
-                  lines.add(Text.indent(m.description()));
-               }
-            }
-
-            if (progress > 0) {
-               lines.add(
-                  Component.translatable("tooltip.wt_workshop.tool.progress", m.displayName(level + 1), progress, m.perLevel)
-                     .withStyle(ChatFormatting.DARK_GRAY)
-               );
-            }
-         }
-
-         lines.addAll(net.wtworkshop.api.AddonModifiers.tooltip(d,details));
-         s.traits().forEach((t, l) -> {
-            lines.add(t.displayName(l));
-            if (details) {
-               lines.add(Text.indent(t.description()));
-            }
-         });
-         if (details) {
-            for (PartRole role : PartRole.values()) {
-               ToolMaterial m = d.material(role);
-               if (m != null) {
-                  lines.add(
-                     Component.translatable("tooltip.wt_workshop.tool.part", this.type.parts().get(role.ordinal()).displayName(), m.displayName())
-                        .withStyle(ChatFormatting.DARK_GRAY)
-                  );
-               }
-            }
-         } else {
-            lines.add(Text.holdShift());
-         }
-      }
+   @Override
+   public ToolType toolType() {
+      return this.type;
    }
 }

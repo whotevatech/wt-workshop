@@ -72,6 +72,14 @@ public final class Registration {
    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.List<SmelteryBlockEntity.StoredFluid>>> SMELTERY_TANK = COMPONENTS.registerComponentType(
       "smeltery_tank", b -> b.persistent(SmelteryBlockEntity.StoredFluid.CODEC.listOf()).networkSynchronized(SmelteryBlockEntity.StoredFluid.STREAM_CODEC.apply(ByteBufCodecs.list()))
    );
+   public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.wtworkshop.tool.ArrowData>> ARROW_DATA = COMPONENTS.registerComponentType(
+      "arrow", b -> b.persistent(net.wtworkshop.tool.ArrowData.CODEC).networkSynchronized(net.wtworkshop.tool.ArrowData.STREAM_CODEC)
+   );
+   public static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, "wt_workshop");
+   public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<net.wtworkshop.tool.WorkshopArrow>> ARROW_ENTITY = ENTITY_TYPES.register(
+      "arrow", () -> net.minecraft.world.entity.EntityType.Builder.<net.wtworkshop.tool.WorkshopArrow>of(net.wtworkshop.tool.WorkshopArrow::new, net.minecraft.world.entity.MobCategory.MISC)
+         .sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20).build("wt_workshop:arrow")
+   );
    public static final DeferredBlock<StationBlock> TOOL_STATION = BLOCKS.register("tool_station", () -> new StationBlock(wood()));
    public static final DeferredBlock<PartBuilderBlock> PART_BUILDER = BLOCKS.register("part_builder", () -> new PartBuilderBlock(wood()));
    public static final DeferredBlock<SmelteryBlock> SMELTERY = BLOCKS.register(
@@ -131,6 +139,7 @@ public final class Registration {
    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AlloyRecipe>> ALLOY_SERIALIZER = RECIPE_SERIALIZERS.register(
       "alloying", AlloyRecipe.Serializer::new
    );
+   public static final DeferredItem<net.wtworkshop.tool.WorkshopArrowItem> ARROW = ITEMS.register("arrow", net.wtworkshop.tool.WorkshopArrowItem::new);
    public static final DeferredItem<Item> BLANK_PATTERN = ITEMS.registerSimpleItem("blank_pattern");
    public static final DeferredItem<CastItem> INGOT_CAST = ITEMS.register("ingot_cast", () -> new CastItem(null));
    public static final DeferredItem<Item> ROSE_GOLD_INGOT = ITEMS.registerSimpleItem("rose_gold_ingot");
@@ -139,7 +148,7 @@ public final class Registration {
    public static final Map<PartType, DeferredItem<PatternItem>> PATTERNS = new EnumMap<>(PartType.class);
    public static final Map<PartType, DeferredItem<CastItem>> CASTS = new EnumMap<>(PartType.class);
    public static final Map<PartType, DeferredItem<PartItem>> PARTS = new EnumMap<>(PartType.class);
-   public static final Map<ToolType, DeferredItem<WorkshopTool>> TOOLS = new EnumMap<>(ToolType.class);
+   public static final Map<ToolType, DeferredItem<Item>> TOOLS = new EnumMap<>(ToolType.class);
    public static final Map<String, DeferredItem<LegacyPartItem>> LEGACY_PARTS = new LinkedHashMap<>();
    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB;
 
@@ -162,6 +171,7 @@ public final class Registration {
       MENUS.register(bus);
       RECIPE_TYPES.register(bus);
       RECIPE_SERIALIZERS.register(bus);
+      ENTITY_TYPES.register(bus);
       TABS.register(bus);
    }
 
@@ -178,7 +188,11 @@ public final class Registration {
 
       for(var expansion:net.wtworkshop.tool.SlotExpansion.values())EXPANSIONS.put(expansion,ITEMS.register(expansion.id()+"_expansion_brace",()->new net.wtworkshop.part.ExpansionItem(expansion)));
       for (ToolType type : ToolType.values()) {
-         TOOLS.put(type, ITEMS.register(type.id(), () -> new WorkshopTool(type)));
+         TOOLS.put(type, ITEMS.register(type.id(), () -> switch (type) {
+            case BOW -> new net.wtworkshop.tool.WorkshopBow();
+            case CROSSBOW -> new net.wtworkshop.tool.WorkshopCrossbow();
+            default -> new WorkshopTool(type);
+         }));
       }
 
       for (String m : List.of("wood", "stone", "copper", "iron", "gold", "diamond", "netherite")) {
@@ -218,15 +232,19 @@ public final class Registration {
                         for (String head : List.of("wood", "iron", "diamond", "netherite")) {
                            out.accept(
                               WorkshopTool.create(
-                                 typexx, ToolData.of(head, head.equals("netherite") ? "netherite" : "wood", head.equals("wood") ? "string" : "leather")
+                                 typexx, ToolData.of(head, head.equals("netherite") ? "netherite" : "wood", head.equals("wood") || typexx.isRanged() ? "string" : "leather")
                               )
                            );
                         }
                      }
 
+                     for (String[] arrow : new String[][]{{"flint", "wood", "feather"}, {"iron", "wood", "feather"}, {"diamond", "bamboo", "feather"}}) {
+                        out.accept(net.wtworkshop.tool.WorkshopArrowItem.create(new net.wtworkshop.tool.ArrowData(arrow[0], arrow[1], arrow[2]), 1));
+                     }
+
                      for (PartType typex : PartType.values()) {
                         for (ToolMaterial m : Materials.all()) {
-                           if (m.supports(typex.role)) {
+                           if (typex.accepts(m)) {
                               out.accept(PartItem.create(typex, m));
                            }
                         }

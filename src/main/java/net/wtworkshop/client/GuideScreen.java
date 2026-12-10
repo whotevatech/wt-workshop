@@ -15,7 +15,7 @@ public final class GuideScreen extends Screen {
     private int topic,page,x,y;
     private Button previous,next;
     private List<Leaf> leaves=List.of();
-    private static final String[] TOPICS={"start","materials","modifiers","leveling","care","bee"};
+    private static final String[] TOPICS={"start","materials","modifiers","leveling","care","ranged","bee"};
     private record Leaf(Component title,List<FormattedCharSequence> lines){}
     public GuideScreen(Screen parent){super(Component.translatable("item.wt_workshop.workshop_guide"));this.parent=parent;}
     @Override protected void init(){
@@ -56,9 +56,9 @@ public final class GuideScreen extends Screen {
             case 2 -> {
                 add(Component.translatable("guide.wt_workshop.topic.modifiers"),Component.translatable("guide.wt_workshop.modifiers"));
                 for(var m:Modifier.values())add(m.displayName(1),Component.translatable("guide.wt_workshop.modifier_entry",
-                    Component.translatable("stat.wt_workshop."+ (m.slot==Modifier.Slot.UPGRADE?"upgrades":"abilities")),m.perLevel,m.maximumLevel()).append("\n\n").append(m.description()));
+                    Component.translatable("stat.wt_workshop."+ (m.slot==Modifier.Slot.UPGRADE?"upgrades":"abilities")),m.perLevel,m.maximumLevel()).append("\n\n").append(m.description()).append(m.description(net.wtworkshop.tool.ToolType.BOW).getString().equals(m.description().getString())?Component.empty():Component.literal("\n").append(m.description(net.wtworkshop.tool.ToolType.BOW))));
             }
-            case 5 -> {
+            case 6 -> {
                 if(net.wtworkshop.api.AddonModifiers.values().isEmpty())add(Component.translatable("guide.wt_workshop.topic.bee"),Component.translatable("guide.wt_workshop.no_addon"));
                 else for(var m:net.wtworkshop.api.AddonModifiers.values())add(m.displayName(1),
                     Component.translatable("guide.wt_workshop.modifier_entry",Component.translatable("stat.wt_workshop."+(m.slot()==Modifier.Slot.UPGRADE?"upgrades":"abilities")),m.pointsPerLevel(),m.maxLevel())

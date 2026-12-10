@@ -24,7 +24,7 @@ public final class RoyalRenewalEvents {
         }
         for(var stack:List.of(player.getMainHandItem(),player.getOffhandItem())){
             var data=WorkshopTool.data(stack);
-            if(!(stack.getItem() instanceof net.wtworkshop.tool.WorkshopTool) || data==null || !stack.isDamaged() || data.modifierLevel(BeeWorkshop.ROYAL)==0)continue;
+            if(!(stack.getItem() instanceof net.wtworkshop.tool.ModularTool) || data==null || !stack.isDamaged() || data.modifierLevel(BeeWorkshop.ROYAL)==0)continue;
             int repaired=Math.min(stack.getDamageValue(),BeeWorkshop.royalRepair());
             stack.setDamageValue(stack.getDamageValue()-repaired);
             player.causeFoodExhaustion((float)BeeWorkshop.royalExhaustion());

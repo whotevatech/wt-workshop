@@ -22,8 +22,9 @@ public final class WorkshopEmi implements EmiPlugin {
  @Override public void register(EmiRegistry registry){
   CATEGORIES.clear();for(var kind:ViewerRecipes.Kind.values()){var category=new EmiRecipeCategory(ResourceLocation.fromNamespaceAndPath("wt_workshop",kind.id()),EmiStack.of(kind.icon())){@Override public Component getName(){return kind.title();}};CATEGORIES.put(kind,category);registry.addCategory(category);registry.addWorkstation(category,EmiStack.of(kind.icon()));}
   for(var molten:Molten.all())registry.addEmiStack(new MoltenEmiStack(molten.id(),90));
+  registry.setDefaultComparison(Registration.ARROW.get(),Comparison.compareData(s->s.getItemStack().get(Registration.ARROW_DATA.get())));
   for(var part:Registration.PARTS.values())registry.setDefaultComparison(part.get(),Comparison.compareData(s->s.getItemStack().get(Registration.PART_MATERIAL.get())));
-  for(var part:PartType.values())for(var m:net.wtworkshop.material.Materials.all())if(m.supports(part.role))registry.addEmiStack(EmiStack.of(PartItem.create(part,m)));
+  for(var part:PartType.values())for(var m:net.wtworkshop.material.Materials.all())if(part.accepts(m))registry.addEmiStack(EmiStack.of(PartItem.create(part,m)));
   registry.addRecipeHandler(Registration.STATION_MENU.get(),new EmiTransfer<>(ViewerRecipes.Target.STATION));
   registry.addRecipeHandler(Registration.PART_BUILDER_MENU.get(),new EmiTransfer<>(ViewerRecipes.Target.BUILDER));
   var recipes=ViewerRecipes.build(Minecraft.getInstance().level);registeredCount=recipes.size();for(var recipe:recipes)registry.addRecipe(new Recipe(recipe));

@@ -25,7 +25,7 @@ public final class ToolLeveling {
       if (!player.level().isClientSide && d != null && amount > 0) {
          int maxLevel = WorkshopConfig.maxLevel();
          if (d.level() < maxLevel) {
-            ToolStats s = ToolStats.of(((WorkshopTool)stack.getItem()).type, d);
+            ToolStats s = ToolStats.of(((ModularTool)stack.getItem()).toolType(), d);
             int lustrous = s.trait(Trait.LUSTROUS);
             long xp = d.xp() + (long)amount * (1L << Math.min(lustrous, 3));
             int level = d.level();
@@ -45,7 +45,7 @@ public final class ToolLeveling {
             if(leveled)WorkshopTool.setDataKeepWear(stack, updated);else stack.set(Registration.TOOL_DATA.get(),updated);
             if(leveled && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)WorkshopMilestones.inspect(serverPlayer,stack);
             if (leveled) {
-               var gains = gains(((WorkshopTool)stack.getItem()).type,d,updated);
+               var gains = gains(((ModularTool)stack.getItem()).toolType(),d,updated);
                player.displayClientMessage(Component.translatable("message.wt_workshop.level_up",stack.getHoverName(),level).withStyle(ChatFormatting.GOLD),true);
                player.displayClientMessage(Component.translatable("message.wt_workshop.level_rewards",stack.getHoverName(),level,gains.upgrades(),gains.abilities(),net.wtworkshop.util.Text.number(gains.statPercent())).withStyle(ChatFormatting.GOLD),false);
                player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.4F);

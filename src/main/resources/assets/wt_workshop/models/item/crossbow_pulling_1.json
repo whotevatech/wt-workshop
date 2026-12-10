@@ -1,0 +1,8 @@
+{
+  "parent": "wt_workshop:item/crossbow",
+  "textures": {
+    "layer0": "wt_workshop:item/crossbow_handle",
+    "layer1": "wt_workshop:item/crossbow_head_pulling_1",
+    "layer2": "wt_workshop:item/crossbow_binding_pulling_1"
+  }
+}

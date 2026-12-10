@@ -33,7 +33,7 @@ public final class ViewerRecipes {
  /** Every material's version of a part, with the example material first, so recipe transfer accepts any of them. */
  private static Slot parts(PartType type,ToolMaterial first){
   var list=new ArrayList<ItemStack>();list.add(PartItem.create(type,first));
-  for(var m:Materials.all())if(m!=first&&m.supports(type.role))list.add(PartItem.create(type,m));
+  for(var m:Materials.all())if(m!=first&&type.accepts(m))list.add(PartItem.create(type,m));
   return new Slot(List.copyOf(list),null);
  }
  /** Which workstation a viewer recipe can be filled into, or null if it can't. */
@@ -65,7 +65,7 @@ public final class ViewerRecipes {
   for(var type:PartType.values()){
    add(out,Kind.PATTERNS,"pattern/"+type.id(),List.of(item(Registration.BLANK_PATTERN.get())),List.of(),item(Registration.PATTERNS.get(type).get()),tr("carve"));
    for(var h:level.getRecipeManager().getAllRecipesFor(Registration.MATERIAL_RECIPE.get())){
-    var r=h.value();var m=r.toolMaterial();if(m==null||m.castable()||!m.supports(type.role))continue;
+    var r=h.value();var m=r.toolMaterial();if(m==null||m.castable()||!type.accepts(m))continue;
     int cost=r.itemsFor(type.cost);add(out,Kind.PARTS,"part/"+type.id()+"/"+h.id().getNamespace()+"/"+h.id().getPath(),List.of(Slot.ingredient(r.ingredient(),cost)),List.of(item(Registration.PATTERNS.get(type).get())),Slot.item(PartItem.create(type,m)),tr("pattern_kept"),tr("material_cost",cost));
    }
   }
@@ -96,10 +96,14 @@ public final class ViewerRecipes {
     notes.add(tr("modifier_example"));out.add(new Display(Kind.MODIFIERS,id("modifier/"+type.id()+"/"+mod.id()+"/"+net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(ingredient).getPath()),List.of(Slot.item(tool),Slot.item(input)),List.of(),Slot.item(upgrade.result()),List.copyOf(notes)));
    }
   }
+  {
+   var arrows=StationLogic.compute(List.of(PartItem.create(PartType.ARROW_HEAD,Materials.FLINT),PartItem.create(PartType.ARROW_SHAFT,Materials.WOOD),PartItem.create(PartType.FLETCHING,Materials.FEATHER),ItemStack.EMPTY,ItemStack.EMPTY),level);
+   if(arrows.success())add(out,Kind.ASSEMBLY,"assembly/arrow",List.of(parts(PartType.ARROW_HEAD,Materials.FLINT),parts(PartType.ARROW_SHAFT,Materials.WOOD),parts(PartType.FLETCHING,Materials.FEATHER)),List.of(),Slot.item(arrows.result()),tr("arrow_assembly",net.wtworkshop.tool.WorkshopArrowItem.PER_CRAFT));
+  }
   for(var h:level.getRecipeManager().getAllRecipesFor(Registration.MELTING_RECIPE.get())){
    var r=h.value();if(Molten.get(r.molten())!=null)add(out,Kind.MELTING,"melting/"+h.id().getNamespace()+"/"+h.id().getPath(),List.of(Slot.ingredient(r.ingredient(),1)),List.of(),Slot.molten(r.molten(),r.outputAmount()),tr("melting",r.outputAmount(),r.time()/20.0),tr("fuel"));
   }
-  for(var m:Materials.all())if(m.castable())for(var type:PartType.values())if(m.supports(type.role)){
+  for(var m:Materials.all())if(m.castable())for(var type:PartType.values())if(type.accepts(m)){
    var molten=Molten.forMaterial(m.id());if(molten==null)continue;var part=PartItem.create(type,m);
    add(out,Kind.MELTING,"part_melting/"+m.id()+"/"+type.id(),List.of(Slot.item(part)),List.of(),Slot.molten(molten.id(),type.castAmount()),tr("melting",type.castAmount(),(60+20*type.cost)/20.0),tr("fuel"));
   }

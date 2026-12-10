@@ -1,3 +1,22 @@
+# 0.9.0-beta.1
+
+- **Bows and crossbows:** built at the Tool Station from a bow limb, a handle (tough handle for crossbows) and a bowstring (string or leather). They level up, gain slots and take modifiers like other tools.
+  - Draw time, arrow speed and power come from the parts and show on the tooltip. Heavy limbs hit harder but draw slower.
+  - Haste draws faster, Sharpness adds power, Fiery lights arrows and Knockback adds Punch.
+- **Custom arrows:** an arrow head, arrow shaft and fletching make 4 arrows. Heads set damage, shafts set damage and speed, fletching sets accuracy. They also work in vanilla bows and crossbows.
+- New material: **Feather** (fletching and a light binding).
+- New modifiers: **Multishot** (crossbow, prismarine), **Piercing** (crossbow, pointed dripstone, up to 4) and **Infinity** (bow, echo shard; not with Mending).
+- Five new part patterns and casts: bow limb, bowstring, arrow head, arrow shaft, fletching.
+- The Tool Station preview shows draw time, arrow speed and power for bows and crossbows, and damage, speed and spread for arrows.
+- JEI/EMI show arrow assembly; the Workshop Guide has a new Ranged page.
+- Internal: tools now share a `ModularTool` interface, so addons should check for it instead of `WorkshopTool`.
+- Known gap: modifier accent overlays aren't drawn on bows and crossbows yet.
+- Needs BeeBlock addon 0.3.0-beta.1 (0.2.x won't load with 0.9).
+
+# BeeBlock addon 0.3.0-beta.1
+
+- Works with WT Workshop 0.9.x. Royal Renewal now also repairs Workshop bows and crossbows.
+
 # 0.8.4-beta.1
 
 - **Recipe transfer:** the JEI "+" button and EMI's fill button now work on the Tool Station and Part Builder. Pick a tool assembly, modifier, expansion brace or part recipe and the station fills itself from your inventory. Shift-click to move a whole stack of modifier ingredients or part materials.

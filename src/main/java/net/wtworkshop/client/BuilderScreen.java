@@ -99,7 +99,7 @@ public class BuilderScreen extends AbstractContainerScreen<PartBuilderMenu> {
             Gui.text(g, this.font, p.type.displayName(), px, var18, -13161440);
             var18 += 12;
             ToolMaterial m = recipe.map(MaterialRecipe::toolMaterial).orElse(null);
-            if (m != null && m.supports(p.type.role)) {
+            if (p.type.accepts(m)) {
                Gui.text(g, this.font, m.displayName(), px, var18, Gui.readable(m.color()));
                var18 += 14;
                List<Component> lines = new ArrayList<>();

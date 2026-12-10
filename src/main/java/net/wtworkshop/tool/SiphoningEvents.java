@@ -18,7 +18,7 @@ public final class SiphoningEvents {
   var target=event.getEntity();if(target.level().isClientSide)return;PENDING.remove(target);
   var source=event.getSource();if(!(source.getEntity() instanceof ServerPlayer player)||source.getDirectEntity()!=player||!source.is(DamageTypes.PLAYER_ATTACK)||target==player)return;
   if(target instanceof Player&&!WorkshopConfig.siphoningPvp())return;
-  var stack=player.getMainHandItem();if(!(stack.getItem() instanceof WorkshopTool tool)||!WorkshopTool.usable(stack)||!Modifier.SIPHONING.allowedOn(tool.type))return;
+  var stack=player.getMainHandItem();if(!(stack.getItem() instanceof ModularTool tool)||!WorkshopTool.usable(stack)||!Modifier.SIPHONING.allowedOn(tool.toolType()))return;
   int level=Math.min(WorkshopTool.data(stack).modifierLevel(Modifier.SIPHONING),WorkshopConfig.siphoningMaxLevel());
   if(level>0)PENDING.put(target,new Pending(source,player,level,target.getHealth()));
  }

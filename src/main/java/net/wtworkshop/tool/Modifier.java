@@ -24,10 +24,13 @@ public enum Modifier {
    DIAMOND(Modifier.Slot.UPGRADE, 1, 1, ChatFormatting.AQUA, Map.of(Items.DIAMOND, 1)),
    EMERALD(Modifier.Slot.UPGRADE, 1, 1, ChatFormatting.GREEN, Map.of(Items.EMERALD, 1)),
    NETHERITE(Modifier.Slot.UPGRADE, 1, 1, ChatFormatting.RED, Map.of(Items.NETHERITE_INGOT, 1)),
-   SILKY(Modifier.Slot.ABILITY, 1, 1, ChatFormatting.LIGHT_PURPLE, Map.of(Items.GOLDEN_APPLE, 1)),
-   AUTOSMELT(Modifier.Slot.ABILITY, 1, 4, ChatFormatting.GOLD, Map.of(Items.BLAZE_ROD, 1), t -> !t.isMelee()),
+   SILKY(Modifier.Slot.ABILITY, 1, 1, ChatFormatting.LIGHT_PURPLE, Map.of(Items.GOLDEN_APPLE, 1), t -> !t.isRanged()),
+   AUTOSMELT(Modifier.Slot.ABILITY, 1, 4, ChatFormatting.GOLD, Map.of(Items.BLAZE_ROD, 1), t -> !t.isMelee() && !t.isRanged()),
    SIPHONING(Modifier.Slot.ABILITY,3,4,ChatFormatting.DARK_RED,Map.of(Items.GHAST_TEAR,1),t->t.isMelee()||t==ToolType.AXE||t==ToolType.BROAD_AXE),
-   MENDING(Modifier.Slot.ABILITY, 1, 16, ChatFormatting.YELLOW, Map.of(Items.EXPERIENCE_BOTTLE, 1));
+   MENDING(Modifier.Slot.ABILITY, 1, 16, ChatFormatting.YELLOW, Map.of(Items.EXPERIENCE_BOTTLE, 1)),
+   MULTISHOT(Modifier.Slot.ABILITY, 1, 8, ChatFormatting.AQUA, Map.of(Items.PRISMARINE_SHARD, 1, Items.PRISMARINE_CRYSTALS, 1), t -> t == ToolType.CROSSBOW),
+   PIERCING(Modifier.Slot.UPGRADE, 4, 8, ChatFormatting.GRAY, Map.of(Items.POINTED_DRIPSTONE, 1), t -> t == ToolType.CROSSBOW),
+   INFINITY(Modifier.Slot.ABILITY, 1, 1, ChatFormatting.LIGHT_PURPLE, Map.of(Items.ECHO_SHARD, 1), t -> t == ToolType.BOW);
 
    public final Modifier.Slot slot;
    public final int maxLevel;
@@ -68,7 +71,8 @@ public enum Modifier {
    }
 
    public boolean conflictsWith(Modifier other) {
-      return this == SILKY && (other == LUCK || other == AUTOSMELT) || other == SILKY && (this == LUCK || this == AUTOSMELT);
+      return this == SILKY && (other == LUCK || other == AUTOSMELT) || other == SILKY && (this == LUCK || this == AUTOSMELT)
+         || this == INFINITY && other == MENDING || this == MENDING && other == INFINITY;
    }
 
    @Nullable
@@ -82,6 +86,15 @@ public enum Modifier {
             ? Component.translatable("wt_workshop.level_suffix", name, Component.translatable("enchantment.level." + level))
             : name.copy())
          .withStyle(this.color);
+   }
+
+   /** Ranged weapons use Haste, Sharpness, Fiery and Knockback differently, so they get their own wording. */
+   public Component description(ToolType type) {
+      if (type != null && type.isRanged() && (this == HASTE || this == SHARPNESS || this == FIERY || this == KNOCKBACK)) {
+         return Component.translatable("modifier.wt_workshop." + this.id() + ".desc_ranged").withStyle(ChatFormatting.DARK_GRAY);
+      }
+
+      return this.description();
    }
 
    public Component description() {

@@ -41,7 +41,7 @@ public final class PartBuilderLogic {
                ToolMaterial m = r.toolMaterial();
                if (m.castable()) {
                   return PartBuilderLogic.Outcome.fail("castable", m.displayName());
-               } else if (!m.supports(p.type.role)) {
+               } else if (!p.type.accepts(m)) {
                   return PartBuilderLogic.Outcome.fail("wrong_role", m.displayName(), p.type.displayName());
                } else {
                   int items = r.itemsFor(p.type.cost);

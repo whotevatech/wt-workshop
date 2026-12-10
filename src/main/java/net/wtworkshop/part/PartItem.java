@@ -48,7 +48,7 @@ public class PartItem extends Item {
 
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
       ToolMaterial m = material(stack);
-      if (m != null && m.supports(this.type.role)) {
+      if (this.type.accepts(m)) {
          statLines(m, this.type, lines);
          Map<Trait, Integer> traits = m.traits(this.type.role);
          boolean details = Text.shiftDown();

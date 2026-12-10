@@ -1,0 +1,9 @@
+{
+  "parent": "wt_workshop:item/bow",
+  "textures": {
+    "layer0": "wt_workshop:item/bow_handle",
+    "layer1": "wt_workshop:item/bow_head_pulling_2",
+    "layer2": "wt_workshop:item/bow_binding_pulling_2",
+    "layer3": "wt_workshop:item/bow_arrow_pulling_2"
+  }
+}

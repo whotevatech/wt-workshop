@@ -173,7 +173,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
             return new SmelteryBlockEntity.CastPlan(new ItemStack(molten.ingot().get()), 90, false);
          } else {
             ToolMaterial m = molten.material() == null ? null : Materials.get(molten.material());
-            return m != null && m.supports(c.type.role) ? new SmelteryBlockEntity.CastPlan(PartItem.create(c.type, m), c.amount(), false) : null;
+            return c.type.accepts(m) ? new SmelteryBlockEntity.CastPlan(PartItem.create(c.type, m), c.amount(), false) : null;
          }
       } else if (molten != Molten.GOLD) {
          return null;

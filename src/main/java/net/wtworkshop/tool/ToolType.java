@@ -115,7 +115,11 @@ public enum ToolType {
       -3.4F,
       ToolType.Area.TREE,
       ItemAbilities.DEFAULT_AXE_ACTIONS
-   );
+   ),
+   BOW(PartType.BOW_LIMB, PartType.HANDLE, PartType.BOWSTRING, Unmineable.TAG, 1.0F, 1.0F, 0.0F, 0.0F, 0.0F, ToolType.Area.NONE, Set.of()),
+   CROSSBOW(PartType.BOW_LIMB, PartType.TOUGH_HANDLE, PartType.BOWSTRING, Unmineable.TAG, 1.25F, 1.0F, 0.0F, 0.0F, 0.0F, ToolType.Area.NONE, Set.of());
+
+
 
    public final PartType head;
    public final PartType handle;
@@ -167,6 +171,10 @@ public enum ToolType {
       return this == SWORD;
    }
 
+   public boolean isRanged() {
+      return this == BOW || this == CROSSBOW;
+   }
+
    public boolean isHeavy() {
       return this.area != ToolType.Area.NONE;
    }
@@ -190,5 +198,11 @@ public enum ToolType {
       NONE,
       PLANE,
       TREE;
+   }
+
+   /** Ranged weapons mine nothing; an unused tag keeps the field non-null. */
+   private static final class Unmineable {
+      static final TagKey<Block> TAG = TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+         net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("wt_workshop", "mineable/none"));
    }
 }

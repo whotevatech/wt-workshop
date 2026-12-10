@@ -17,7 +17,7 @@ public final class StationNaming {
         return new String(points, 0, points.length).strip();
     }
     public static boolean rename(ItemStack stack, String input) {
-        if (!(stack.getItem() instanceof WorkshopTool) || WorkshopTool.data(stack) == null) return false;
+        if (!(stack.getItem() instanceof net.wtworkshop.tool.ModularTool) || WorkshopTool.data(stack) == null) return false;
         String name=clean(input);
         if (name.isEmpty()) stack.remove(DataComponents.CUSTOM_NAME);
         else stack.set(DataComponents.CUSTOM_NAME, Component.literal(name));

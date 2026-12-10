@@ -158,8 +158,8 @@ public final class ToolEvents {
       if (event.getBreaker() instanceof Player player) {
          ItemStack tool = event.getTool();
          ToolData data = WorkshopTool.data(tool);
-         if (data != null && tool.getItem() instanceof WorkshopTool wt) {
-            ToolStats stats = ToolStats.of(wt.type, data);
+         if (data != null && tool.getItem() instanceof ModularTool wt) {
+            ToolStats stats = ToolStats.of(wt.toolType(), data);
             if (data.modifierLevel(Modifier.AUTOSMELT) > 0) {
                for (ItemEntity entity : event.getDrops()) {
                   ItemStack drop = entity.getItem();
@@ -184,7 +184,7 @@ public final class ToolEvents {
       if (event.getSource().getEntity() instanceof Player player) {
          ItemStack tool = player.getMainHandItem();
          ToolData data = WorkshopTool.data(tool);
-         if (data != null && tool.getItem() instanceof WorkshopTool wt && ToolStats.of(wt.type, data).magnetic(data)) {
+         if (data != null && tool.getItem() instanceof ModularTool wt && ToolStats.of(wt.toolType(), data).magnetic(data)) {
             pullToPlayer(event.getDrops(), player);
          }
       }
@@ -246,7 +246,7 @@ public final class ToolEvents {
 
    @SubscribeEvent
    public static void onAnvil(AnvilUpdateEvent event) {
-      if (event.getLeft().getItem() instanceof WorkshopTool && !event.getRight().isEmpty()) {
+      if (event.getLeft().getItem() instanceof ModularTool && !event.getRight().isEmpty()) {
          event.setCanceled(true);
       }
    }

@@ -22,6 +22,7 @@
     <div class="links">
       <a href="#start">Getting started</a>
       <a href="#tools">Tools</a>
+      <a href="#ranged">Bows &amp; arrows</a>
       <a href="#materials">Materials</a>
       <a href="#smeltery">Smeltery</a>
       <a href="#modifiers">Modifiers</a>
@@ -39,7 +40,7 @@
       <p class="tag">Build a tool worth keeping.</p>
       <p>Modular tools built from interchangeable heads, handles and bindings. Pick materials for their stats and traits, cast metal parts in a Smeltery, then keep improving your tools by using them: they gain levels, slots and modifiers.</p>
       <div class="badges">
-        <span class="badge beta">Public beta 0.8.4</span>
+        <span class="badge beta">Public beta 0.9.0</span>
         <span class="badge">Minecraft 1.21.1</span>
         <span class="badge">NeoForge 21.1.209+</span>
         <span class="badge">Java 21</span>
@@ -109,9 +110,34 @@
         <tr><td>Hammer</td><td>hammer head + tough handle + tough binding</td><td>Mines 3×3 (5×5 and 7×7 with Expanded).</td></tr>
         <tr><td>Excavator</td><td>excavator head + tough handle + tough binding</td><td>Digs 3×3.</td></tr>
         <tr><td>Broad Axe</td><td>broad axe head + tough handle + tough binding</td><td>Fells whole natural trees (not log buildings).</td></tr>
+        <tr><td>Bow</td><td>bow limb + handle + bowstring</td><td>Draw speed, arrow speed and power come from the parts.</td></tr>
+        <tr><td>Crossbow</td><td>bow limb + tough handle + bowstring</td><td>Hits harder and flies faster; takes Multishot and Piercing.</td></tr>
       </tbody>
     </table></div>
     <p class="note">Sneak to mine a single block with heavy tools. Heavy parts cost more: big heads take 8 material, tough handles and bindings take 3.</p>
+  </div>
+</section>
+
+<section id="ranged">
+  <div class="wrap">
+    <h2>Bows &amp; arrows <span class="pill ability">new in 0.9</span></h2>
+    <p class="lead">Bows and crossbows are built at the Tool Station like any other tool, and level up and take modifiers the same way. Bowstrings are string or leather. A heavier limb material hits harder but draws slower; a light handle and binding draw faster.</p>
+    <div class="shots">
+      <figure><img src="img/ranged-0.9.png" alt="Workshop bows, crossbows, arrows and their parts" loading="lazy"><figcaption>Bows, crossbows and arrows, tinted by their materials.</figcaption></figure>
+      <figure><img src="img/bow-drawn-0.9.png" alt="A Workshop bow being drawn" loading="lazy"><figcaption>Draw time, arrow speed and power show on the tooltip.</figcaption></figure>
+      <figure><img src="img/station-bow-0.9.png" alt="Tool Station previewing Haste on an iron bow" loading="lazy"><figcaption>The Tool Station previews draw time, arrow speed and power before you commit.</figcaption></figure>
+      <figure><img src="img/station-arrows-0.9.png" alt="Tool Station building four diamond arrows" loading="lazy"><figcaption>One head, shaft and fletching make 4 arrows.</figcaption></figure>
+    </div>
+    <h3 style="margin-top:26px">Custom arrows</h3>
+    <p>Put an arrow head, arrow shaft and fletching in the Tool Station to make 4 arrows. They work in any bow, including vanilla ones.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Part</th><th>Affects</th></tr></thead>
+      <tbody>
+        <tr><td>Arrow head</td><td>Damage (blaze rod heads set targets alight)</td></tr>
+        <tr><td>Arrow shaft</td><td>Damage multiplier and flight speed</td></tr>
+        <tr><td>Fletching (feather, leather, string)</td><td>Accuracy and speed: feathers fly straightest</td></tr>
+      </tbody>
+    </table></div>
   </div>
 </section>
 
@@ -145,6 +171,7 @@
         <tr><td>Leather</td><td>+15% durability, then +10% (Tanned)</td><td><b>Tanned</b></td></tr>
         <tr><td>Honeycomb</td><td>+5% mining speed, then +5% (Honeyed)</td><td><b>Honeyed</b></td></tr>
         <tr><td>Chain</td><td>+10% durability</td><td><b>Reinforced</b>: counts as one level of Reinforced</td></tr>
+        <tr><td>Feather</td><td>+10% mining speed</td><td>Fletching for arrows (also leather and string)</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -225,9 +252,13 @@ A C A     D diamond · I iron block
         <tr><td>Silky</td><td><span class="pill ability">ability</span></td><td>1 golden apple</td><td class="num">1</td><td>Silk Touch (not with Luck or Autosmelt)</td></tr>
         <tr><td>Autosmelt</td><td><span class="pill ability">ability</span></td><td>4 blaze rods</td><td class="num">1</td><td>Smelts what you mine</td></tr>
         <tr><td>Siphoning</td><td><span class="pill ability">ability</span></td><td>4 ghast tears</td><td class="num">3</td><td>Swords and axes heal you for 5% of melee damage per level</td></tr>
+        <tr><td>Multishot</td><td><span class="pill ability">ability</span></td><td>8 prismarine shards or crystals</td><td class="num">1</td><td>Crossbows fire three arrows</td></tr>
+        <tr><td>Piercing</td><td><span class="pill upgrade">upgrade</span></td><td>8 pointed dripstone</td><td class="num">4</td><td>Crossbow bolts pass through targets</td></tr>
+        <tr><td>Infinity</td><td><span class="pill ability">ability</span></td><td>1 echo shard</td><td class="num">1</td><td>Bows don't use plain arrows (not with Mending)</td></tr>
         <tr><td>Mending</td><td><span class="pill ability">ability</span></td><td>16 bottles o' enchanting</td><td class="num">1</td><td>Repairs itself from XP you pick up</td></tr>
       </tbody>
     </table></div>
+    <p class="note">On bows and crossbows, Haste draws faster, Sharpness adds arrow power, Fiery lights arrows and Knockback adds Punch. Silky and Autosmelt are mining-only.</p>
     <p class="note">Enchanting tables, books and anvil merging don't work on Workshop tools: the Tool Station is the upgrade path. The anvil can still rename them.</p>
   </div>
 </section>
