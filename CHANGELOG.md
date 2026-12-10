@@ -1,3 +1,8 @@
+# BeeBlock addon 0.2.2-beta.1
+
+- Fixed the WT Workshop version check. It now accepts any 0.8.x release (0.8.1 or newer) and refuses 0.9 test builds, which could change things the addon relies on. 0.2.1 would have loaded with an early 0.9 build.
+- No gameplay changes. Existing tools, modifiers and configs carry over.
+
 # 0.8.2-beta.1
 
 Fixes

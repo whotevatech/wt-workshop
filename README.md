@@ -33,7 +33,7 @@ Full player guide: **https://whotevatech.github.io/wt-workshop/**
 | File | What it is |
 |---|---|
 | `wt-workshop-0.8.2-beta.1.jar` | The mod. Install on client and server. |
-| `wt-beeblock-workshop-0.2.1-beta.1.jar` | Optional [BeeBlock addon](https://whotevatech.github.io/wt-workshop/beeblock.html) (Waxed, Honeybound, Propolis Seal and Royal Renewal). Needs WT Workshop 0.8.1 or newer 0.8.x. |
+| `wt-beeblock-workshop-0.2.2-beta.1.jar` | Optional [BeeBlock addon](https://whotevatech.github.io/wt-workshop/beeblock.html) (Waxed, Honeybound, Propolis Seal and Royal Renewal). Needs WT Workshop 0.8.1 or newer 0.8.x. |
 
 Requires Minecraft 1.21.1, NeoForge 21.1.209 or newer, and Java 21. Get them from CurseForge ([WT Workshop](https://www.curseforge.com/minecraft/mc-mods/wt-workshop), [WT BeeBlock Workshop](https://www.curseforge.com/minecraft/mc-mods/wt-beeblock-workshop), where the app installs WT Workshop for the addon automatically) or from GitHub [Releases](https://github.com/whotevatech/wt-workshop/releases).
 
