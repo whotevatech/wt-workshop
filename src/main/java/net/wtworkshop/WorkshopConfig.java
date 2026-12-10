@@ -34,23 +34,23 @@ public final class WorkshopConfig {
    }
 
    public static int baseUpgradeSlots() {
-      return loaded() ? (Integer)BASE_UPGRADES.get() : (Integer)BASE_UPGRADES.getDefault();
+      return loaded() ? BASE_UPGRADES.get() : BASE_UPGRADES.getDefault();
    }
 
    public static int baseAbilitySlots() {
-      return loaded() ? (Integer)BASE_ABILITIES.get() : (Integer)BASE_ABILITIES.getDefault();
+      return loaded() ? BASE_ABILITIES.get() : BASE_ABILITIES.getDefault();
    }
 
    public static int maxLevel() {
-      return loaded() ? (Integer)MAX_LEVEL.get() : (Integer)MAX_LEVEL.getDefault();
+      return loaded() ? MAX_LEVEL.get() : MAX_LEVEL.getDefault();
    }
 
    public static int xpBase() {
-      return loaded() ? (Integer)XP_BASE.get() : (Integer)XP_BASE.getDefault();
+      return loaded() ? XP_BASE.get() : XP_BASE.getDefault();
    }
 
    public static int xpGrowth() {
-      return loaded() ? (Integer)XP_GROWTH.get() : (Integer)XP_GROWTH.getDefault();
+      return loaded() ? XP_GROWTH.get() : XP_GROWTH.getDefault();
    }
 
    public static double levelBonus() {
@@ -62,11 +62,11 @@ public final class WorkshopConfig {
    }
 
    public static int tankCapacity() {
-      return loaded() ? (Integer)TANK_CAPACITY.get() : (Integer)TANK_CAPACITY.getDefault();
+      return loaded() ? TANK_CAPACITY.get() : TANK_CAPACITY.getDefault();
    }
 
    public static int maxTreeLogs() {
-      return loaded() ? (Integer)MAX_TREE_LOGS.get() : (Integer)MAX_TREE_LOGS.getDefault();
+      return loaded() ? MAX_TREE_LOGS.get() : MAX_TREE_LOGS.getDefault();
    }
 
    public static int expansionTierLimit(){return loaded()?EXPANSION_TIERS.get():EXPANSION_TIERS.getDefault();}
@@ -83,7 +83,7 @@ public final class WorkshopConfig {
       if (v == null) {
          return m.head() == null ? 1 : m.head().durability();
       } else {
-         return loaded() ? (Integer)v.get() : (Integer)v.getDefault();
+         return loaded() ? v.get() : v.getDefault();
       }
    }
 

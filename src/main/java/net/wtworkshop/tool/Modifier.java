@@ -79,7 +79,7 @@ public enum Modifier {
    public Component displayName(int level) {
       Component name = Component.translatable("modifier.wt_workshop." + this.id());
       return (this.maxLevel > 1
-            ? Component.translatable("wt_workshop.level_suffix", new Object[]{name, Component.translatable("enchantment.level." + level)})
+            ? Component.translatable("wt_workshop.level_suffix", name, Component.translatable("enchantment.level." + level))
             : name.copy())
          .withStyle(this.color);
    }

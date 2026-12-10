@@ -361,5 +361,7 @@
   "guide.wt_workshop.no_addon": "No addon modifiers are installed. WT BeeBlock Workshop optionally adds Waxed, Honeybound, Propolis Seal and Royal Renewal.\n\nThe core mod works without that addon. Install matching mod versions on client and server.",
   "guide.wt_workshop.modifier_entry": "Slot type: %s\nPoints per completed level: %s\nConfigured maximum level: %s\nEach completed level spends one slot.\nA maximum of zero disables new applications.",
   "screen.wt_workshop.compare.attack": "Attack damage: %s → %s",
-  "tooltip.wt_workshop.smeltery_tank": "%s: %s units"
+  "tooltip.wt_workshop.smeltery_tank": "%s: %s units",
+  "viewer.wt_workshop.transfer_missing": "Missing items in your inventory",
+  "viewer.wt_workshop.transfer_unsupported": "This recipe can't be filled automatically"
 }

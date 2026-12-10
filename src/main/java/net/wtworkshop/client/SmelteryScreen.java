@@ -122,7 +122,7 @@ public class SmelteryScreen extends AbstractContainerScreen<SmelteryMenu> {
          List<Component> lines = new ArrayList<>();
          lines.add(hovered.molten.displayName().copy().withStyle(ChatFormatting.WHITE));
          lines.add(
-            Component.translatable("screen.wt_workshop.smeltery.amount", new Object[]{Text.number((double)hovered.amount / 90.0), hovered.amount})
+            Component.translatable("screen.wt_workshop.smeltery.amount", Text.number((double)hovered.amount / 90.0), hovered.amount)
                .withStyle(ChatFormatting.GRAY)
          );
          lines.add(

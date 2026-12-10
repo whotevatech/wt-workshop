@@ -1,7 +1,6 @@
 package net.wtworkshop.tool;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -31,10 +30,11 @@ public final class ToolLeveling {
             long xp = d.xp() + (long)amount * (1L << Math.min(lustrous, 3));
             int level = d.level();
 
-            boolean leveled;
-            for (leveled = false; level < maxLevel && xp >= xpNeeded(level); leveled = true) {
+            boolean leveled = false;
+            while (level < maxLevel && xp >= xpNeeded(level)) {
                xp -= xpNeeded(level);
                level++;
+               leveled = true;
             }
 
             if (level >= maxLevel) {

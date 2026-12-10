@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.wtworkshop.Registration;
 import net.wtworkshop.builder.PartBuilderLogic;
 import net.wtworkshop.builder.PartBuilderMenu;
@@ -60,7 +59,7 @@ public class BuilderScreen extends AbstractContainerScreen<PartBuilderMenu> {
                i == ((PartBuilderMenu)this.menu).selected() ? -2507389 : (hover ? -1187911 : -5990530),
                i == ((PartBuilderMenu)this.menu).selected() ? -10338273 : -9609137
             );
-            g.renderItem(new ItemStack((ItemLike)Registration.PATTERNS.get(types[i]).get()), cx + 1, cy + 1);
+            g.renderItem(new ItemStack(Registration.PATTERNS.get(types[i]).get()), cx + 1, cy + 1);
          }
       }
    }
@@ -87,7 +86,7 @@ public class BuilderScreen extends AbstractContainerScreen<PartBuilderMenu> {
          if (((PartBuilderMenu)this.menu).selected() >= 0) {
             PartType type = PartType.values()[((PartBuilderMenu)this.menu).selected()];
             Gui.text(g, this.font, type.displayName(), px, y, -13161440);
-            Gui.text(g, this.font, Component.translatable("tooltip.wt_workshop.pattern.cost", new Object[]{type.cost}), px, y + 12, -9412532);
+            Gui.text(g, this.font, Component.translatable("tooltip.wt_workshop.pattern.cost", type.cost), px, y + 12, -9412532);
          }
       } else {
          Gui.text(g, this.font, Component.translatable("screen.wt_workshop.builder.preview"), px, 37, -10338273);
@@ -112,7 +111,7 @@ public class BuilderScreen extends AbstractContainerScreen<PartBuilderMenu> {
                }
             } else {
                Gui.paragraph(
-                  g, this.font, Component.translatable("screen.wt_workshop.builder.need_material", new Object[]{p.type.cost}), px, var18, 124, -9412532, 210
+                  g, this.font, Component.translatable("screen.wt_workshop.builder.need_material", p.type.cost), px, var18, 124, -9412532, 210
                );
             }
          }

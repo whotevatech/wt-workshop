@@ -18,8 +18,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityType.Builder;
@@ -104,7 +102,7 @@ public final class Registration {
       }
    });
    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmelteryBlockEntity>> SMELTERY_BE = BLOCK_ENTITIES.register(
-      "smeltery", () -> Builder.of(SmelteryBlockEntity::new, new Block[]{(Block)SMELTERY.get()}).build(null)
+      "smeltery", () -> Builder.of(SmelteryBlockEntity::new, SMELTERY.get()).build(null)
    );
    public static final DeferredHolder<MenuType<?>, MenuType<StationMenu>> STATION_MENU = MENUS.register(
       "tool_station", () -> new MenuType(StationMenu::new, FeatureFlags.DEFAULT_FLAGS)
@@ -205,16 +203,16 @@ public final class Registration {
                .displayItems(
                   (params, out) -> {
                      out.accept(GUIDE.get());
-                     out.accept((ItemLike)TOOL_STATION_ITEM.get());
-                     out.accept((ItemLike)PART_BUILDER_ITEM.get());
-                     out.accept((ItemLike)SMELTERY_ITEM.get());
-                     out.accept((ItemLike)BLANK_PATTERN.get());
+                     out.accept(TOOL_STATION_ITEM.get());
+                     out.accept(PART_BUILDER_ITEM.get());
+                     out.accept(SMELTERY_ITEM.get());
+                     out.accept(BLANK_PATTERN.get());
                      EXPANSIONS.values().forEach(e->out.accept(e.get()));
-                     PATTERNS.values().forEach(p -> out.accept((ItemLike)p.get()));
-                     out.accept((ItemLike)INGOT_CAST.get());
-                     CASTS.values().forEach(c -> out.accept((ItemLike)c.get()));
-                     out.accept((ItemLike)ROSE_GOLD_INGOT.get());
-                     out.accept((ItemLike)AMETHYST_BRONZE_INGOT.get());
+                     PATTERNS.values().forEach(p -> out.accept(p.get()));
+                     out.accept(INGOT_CAST.get());
+                     CASTS.values().forEach(c -> out.accept(c.get()));
+                     out.accept(ROSE_GOLD_INGOT.get());
+                     out.accept(AMETHYST_BRONZE_INGOT.get());
 
                      for (ToolType typexx : ToolType.values()) {
                         for (String head : List.of("wood", "iron", "diamond", "netherite")) {

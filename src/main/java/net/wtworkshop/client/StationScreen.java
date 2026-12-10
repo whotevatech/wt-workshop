@@ -11,7 +11,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.wtworkshop.station.StationLogic;
 import net.wtworkshop.station.StationMenu;
-import net.wtworkshop.tool.Modifier;
 import net.wtworkshop.tool.ToolData;
 import net.wtworkshop.tool.ToolStats;
 import net.wtworkshop.tool.WorkshopTool;
@@ -100,7 +99,7 @@ public class StationScreen extends AbstractContainerScreen<StationMenu> {
       }
       Gui.text(g, this.font, Component.translatable("screen.wt_workshop.station.preview"), px, 37, -10338273);
       if (WorkshopTool.data(shown) == null) {
-         Component hint = (Component)(outcome.message() != null ? outcome.message() : Component.translatable("screen.wt_workshop.station.hint"));
+         Component hint = (outcome.message() != null ? outcome.message() : Component.translatable("screen.wt_workshop.station.hint"));
          int y = Gui.paragraph(g, this.font, hint, px, 55, 194, outcome.message() != null ? -6670292 : -9412532, 210);
          Gui.paragraph(g, this.font, Component.translatable("screen.wt_workshop.station.tip"), px, y + 10, 150, -9412532, 220);
       } else {

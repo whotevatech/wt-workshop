@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -28,14 +27,12 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.BreakSpeed;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent.PickupXp;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.event.level.BlockEvent.BreakEvent;
 import net.wtworkshop.WorkshopConfig;
 import net.wtworkshop.material.Trait;
 
@@ -214,7 +211,7 @@ public final class ToolEvents {
 
          int dwarven = stats.trait(Trait.DWARVEN);
          if (dwarven > 0) {
-            double y = (double)event.getPosition().<Integer>map(Vec3i::getY).orElse((int)event.getEntity().getY()).intValue();
+            double y = event.getPosition().map(BlockPos::getY).orElseGet(() -> (int)event.getEntity().getY());
             if (y < 64.0) {
                speed *= 1.0F + (float)dwarven * (float)Math.min(1.0, (64.0 - y) / 128.0);
             }

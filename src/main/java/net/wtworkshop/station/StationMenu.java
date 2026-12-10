@@ -8,10 +8,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.wtworkshop.Registration;
 
 public class StationMenu extends AbstractContainerMenu {
@@ -36,7 +34,7 @@ public class StationMenu extends AbstractContainerMenu {
    }
 
    public StationMenu(int id, Inventory inventory, ContainerLevelAccess access) {
-      super((MenuType)Registration.STATION_MENU.get(), id);
+      super(Registration.STATION_MENU.get(), id);
       this.access = access;
       this.player = inventory.player;
       this.addSlot(new Slot(this.output, 0, POSITIONS[5][0], POSITIONS[5][1]) {
@@ -140,7 +138,7 @@ public class StationMenu extends AbstractContainerMenu {
    }
 
    public boolean stillValid(Player p) {
-      return stillValid(this.access, p, (Block)Registration.TOOL_STATION.get());
+      return stillValid(this.access, p, Registration.TOOL_STATION.get());
    }
 
    public void removed(Player p) {

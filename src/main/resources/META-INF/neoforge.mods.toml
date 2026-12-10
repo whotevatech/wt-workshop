@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="wt_workshop"
-version="0.8.3-beta.1"
+version="0.8.4-beta.1"
 displayName="WT Workshop"
 authors="WT Network"
 logoFile="logo.png"

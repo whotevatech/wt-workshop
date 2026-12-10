@@ -41,6 +41,11 @@ public final class WorkshopJei implements IModPlugin {
  }
  @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r){if(nativeEmi())return;for(var kind:ViewerRecipes.Kind.values())r.addRecipeCatalyst(kind.icon(),TYPES.get(kind));}
  @Override public void registerGuiHandlers(IGuiHandlerRegistration r){if(nativeEmi())return;r.addRecipeClickArea(net.wtworkshop.client.BuilderScreen.class,112,52,24,22,TYPES.get(ViewerRecipes.Kind.PARTS),TYPES.get(ViewerRecipes.Kind.PATTERNS));r.addRecipeClickArea(net.wtworkshop.client.StationScreen.class,112,95,24,24,TYPES.get(ViewerRecipes.Kind.ASSEMBLY),TYPES.get(ViewerRecipes.Kind.MODIFIERS));}
+ @Override public void registerRecipeTransferHandlers(IRecipeTransferRegistration r){
+  if(nativeEmi())return;var helper=r.getTransferHelper();
+  for(var kind:List.of(ViewerRecipes.Kind.ASSEMBLY,ViewerRecipes.Kind.MODIFIERS,ViewerRecipes.Kind.EXPANSIONS))r.addRecipeTransferHandler(new JeiTransfer<>(net.wtworkshop.station.StationMenu.class,Registration.STATION_MENU::get,TYPES.get(kind),helper),TYPES.get(kind));
+  r.addRecipeTransferHandler(new JeiTransfer<>(net.wtworkshop.builder.PartBuilderMenu.class,Registration.PART_BUILDER_MENU::get,TYPES.get(ViewerRecipes.Kind.PARTS),helper),TYPES.get(ViewerRecipes.Kind.PARTS));
+ }
  @Override public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime r){runtime=r;}
  @Override public void onRuntimeUnavailable(){runtime=null;}
  public static final class MoltenHelper implements IIngredientHelper<MoltenStack>{

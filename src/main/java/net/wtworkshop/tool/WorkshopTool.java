@@ -6,7 +6,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup.RegistryLookup;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -36,7 +35,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments.Mutable;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -62,14 +60,14 @@ public class WorkshopTool extends Item {
    }
 
    public static ItemStack create(ToolType type, ToolData data) {
-      ItemStack stack = new ItemStack((ItemLike)Registration.TOOLS.get(type).get());
-      stack.set((DataComponentType)Registration.TOOL_DATA.get(), data);
+      ItemStack stack = new ItemStack(Registration.TOOLS.get(type).get());
+      stack.set(Registration.TOOL_DATA.get(), data);
       return stack;
    }
 
    @Nullable
    public static ToolData data(ItemStack stack) {
-      ToolData d = (ToolData)stack.get((DataComponentType)Registration.TOOL_DATA.get());
+      ToolData d = (ToolData)stack.get(Registration.TOOL_DATA.get());
       return d != null && d.valid() ? d : null;
    }
 
@@ -85,7 +83,7 @@ public class WorkshopTool extends Item {
 
    public static void setDataKeepWear(ItemStack stack, ToolData data) {
       double worn = stack.getMaxDamage() > 0 ? (double)stack.getDamageValue() / (double)stack.getMaxDamage() : 0.0;
-      stack.set((DataComponentType)Registration.TOOL_DATA.get(), data);
+      stack.set(Registration.TOOL_DATA.get(), data);
       int max = stack.getMaxDamage();
       stack.setDamageValue(Math.min(max - 1, (int)Math.ceil(worn * (double)max)));
    }
@@ -302,7 +300,7 @@ public class WorkshopTool extends Item {
 
    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
       if (!level.isClientSide) {
-         if (!stack.has((DataComponentType)Registration.TOOL_DATA.get())) {
+         if (!stack.has(Registration.TOOL_DATA.get())) {
             this.migrateLegacy(stack);
          } else {
             ToolStats s = stats(stack);
@@ -331,8 +329,8 @@ public class WorkshopTool extends Item {
       if (custom != null) {
          CompoundTag t = custom.copyTag();
          if (t.getBoolean("assembled")) {
-            int oldMax = stack.has(DataComponents.MAX_DAMAGE) ? Math.max(1, (Integer)stack.getOrDefault(DataComponents.MAX_DAMAGE, 1)) : 1;
-            double worn = (double)((Integer)stack.getOrDefault(DataComponents.DAMAGE, 0)).intValue() / (double)oldMax;
+            int oldMax = stack.has(DataComponents.MAX_DAMAGE) ? Math.max(1, stack.getOrDefault(DataComponents.MAX_DAMAGE, 1)) : 1;
+            double worn = (double)stack.getOrDefault(DataComponents.DAMAGE, 0) / oldMax;
             ToolData d = ToolData.of(t.getString("head"), t.getString("handle"), t.getString("binding"));
 
             for (int i = 0; i < Math.min(5, t.getInt("redstone")); i++) {
@@ -365,7 +363,7 @@ public class WorkshopTool extends Item {
 
             stack.remove(DataComponents.ENCHANTMENTS);
             stack.remove(DataComponents.MAX_DAMAGE);
-            stack.set((DataComponentType)Registration.TOOL_DATA.get(), d);
+            stack.set(Registration.TOOL_DATA.get(), d);
             int max = stack.getMaxDamage();
             stack.setDamageValue(Math.min(max - 1, (int)Math.ceil(worn * (double)max)));
          }
@@ -375,9 +373,9 @@ public class WorkshopTool extends Item {
    public Component getName(ItemStack stack) {
       ToolData d = data(stack);
       ToolMaterial head = d == null ? null : d.material(PartRole.HEAD);
-      return (Component)(head == null
+      return (head == null
          ? super.getName(stack)
-         : Component.translatable("item.wt_workshop.tool_with_material", new Object[]{head.displayName(), super.getName(stack)}));
+         : Component.translatable("item.wt_workshop.tool_with_material", head.displayName(), super.getName(stack)));
    }
 
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
@@ -394,7 +392,7 @@ public class WorkshopTool extends Item {
          Component xp = d.level() >= maxLevel
             ? Component.translatable("tooltip.wt_workshop.tool.max_level")
             : Component.literal(d.xp() + " / " + ToolLeveling.xpNeeded(d.level()));
-         lines.add(Component.translatable("tooltip.wt_workshop.tool.level", new Object[]{d.level(), xp}).withStyle(ChatFormatting.AQUA));
+         lines.add(Component.translatable("tooltip.wt_workshop.tool.level", d.level(), xp).withStyle(ChatFormatting.AQUA));
          lines.add(Text.stat("durability", stack.getMaxDamage() - stack.getDamageValue() + " / " + stack.getMaxDamage()));
          if (this.type != ToolType.SWORD) {
             lines.add(Text.stat("mining_speed", Text.number((double)s.speed())));
@@ -402,7 +400,7 @@ public class WorkshopTool extends Item {
 
          lines.add(Text.stat("tier", PartItem.tierName(s.tier())));
          lines.add(
-            Component.translatable("tooltip.wt_workshop.tool.slots", new Object[]{s.freeUpgrades(), s.upgradeSlots(), s.freeAbilities(), s.abilitySlots()})
+            Component.translatable("tooltip.wt_workshop.tool.slots", s.freeUpgrades(), s.upgradeSlots(), s.freeAbilities(), s.abilitySlots())
                .withStyle(ChatFormatting.GOLD)
          );
          lines.add(Component.translatable("tooltip.wt_workshop.expansion_count",d.expansionTier()).withStyle(ChatFormatting.GOLD));
@@ -420,7 +418,7 @@ public class WorkshopTool extends Item {
 
             if (progress > 0) {
                lines.add(
-                  Component.translatable("tooltip.wt_workshop.tool.progress", new Object[]{m.displayName(level + 1), progress, m.perLevel})
+                  Component.translatable("tooltip.wt_workshop.tool.progress", m.displayName(level + 1), progress, m.perLevel)
                      .withStyle(ChatFormatting.DARK_GRAY)
                );
             }
@@ -438,7 +436,7 @@ public class WorkshopTool extends Item {
                ToolMaterial m = d.material(role);
                if (m != null) {
                   lines.add(
-                     Component.translatable("tooltip.wt_workshop.tool.part", new Object[]{this.type.parts().get(role.ordinal()).displayName(), m.displayName()})
+                     Component.translatable("tooltip.wt_workshop.tool.part", this.type.parts().get(role.ordinal()).displayName(), m.displayName())
                         .withStyle(ChatFormatting.DARK_GRAY)
                   );
                }

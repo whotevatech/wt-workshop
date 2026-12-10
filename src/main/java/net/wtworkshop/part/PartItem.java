@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +12,6 @@ import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
-import net.minecraft.world.level.ItemLike;
 import net.wtworkshop.Registration;
 import net.wtworkshop.material.Materials;
 import net.wtworkshop.material.ToolMaterial;
@@ -30,22 +28,22 @@ public class PartItem extends Item {
    }
 
    public static ItemStack create(PartType type, ToolMaterial material) {
-      ItemStack stack = new ItemStack((ItemLike)Registration.PARTS.get(type).get());
-      stack.set((DataComponentType)Registration.PART_MATERIAL.get(), material.id());
+      ItemStack stack = new ItemStack(Registration.PARTS.get(type).get());
+      stack.set(Registration.PART_MATERIAL.get(), material.id());
       return stack;
    }
 
    @Nullable
    public static ToolMaterial material(ItemStack stack) {
-      String id = (String)stack.get((DataComponentType)Registration.PART_MATERIAL.get());
+      String id = (String)stack.get(Registration.PART_MATERIAL.get());
       return id == null ? null : Materials.get(id);
    }
 
    public Component getName(ItemStack stack) {
       ToolMaterial m = material(stack);
-      return (Component)(m == null
+      return (m == null
          ? super.getName(stack)
-         : Component.translatable("item.wt_workshop.part_with_material", new Object[]{m.displayName(), super.getName(stack)}));
+         : Component.translatable("item.wt_workshop.part_with_material", m.displayName(), super.getName(stack)));
    }
 
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {

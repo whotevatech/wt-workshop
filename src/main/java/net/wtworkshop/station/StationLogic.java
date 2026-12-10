@@ -112,7 +112,7 @@ public final class StationLogic {
                if (hm != null && gm != null && bm != null) {
                   ItemStack out = WorkshopTool.create(type, ToolData.of(hm.id(), gm.id(), bm.id()));
                   int[] consume = new int[]{1, 1, 1, 0, 0};
-                  return new StationLogic.Outcome(out, consume, Component.translatable("station.wt_workshop.assemble", new Object[]{out.getHoverName()}));
+                  return new StationLogic.Outcome(out, consume, Component.translatable("station.wt_workshop.assemble", out.getHoverName()));
                } else {
                   return StationLogic.Outcome.fail("unknown_material");
                }
@@ -138,7 +138,7 @@ public final class StationLogic {
                ItemStack out = tool.copyWithCount(1);
                WorkshopTool.setDataKeepWear(out, data.withMaterial(role, m.id()));
                return StationLogic.Outcome.of(
-                  out, role.ordinal(), 1, Component.translatable("station.wt_workshop.replace", new Object[]{expected.displayName(), m.displayName()})
+                  out, role.ordinal(), 1, Component.translatable("station.wt_workshop.replace", expected.displayName(), m.displayName())
                );
             }
          } else {
@@ -162,7 +162,7 @@ public final class StationLogic {
             } else {
                ItemStack out = tool.copyWithCount(1);
                out.setDamageValue(Math.max(0, out.getDamageValue() - units * perUnit));
-               return StationLogic.Outcome.of(out, 4, r.itemsFor(units), Component.translatable("station.wt_workshop.repair", new Object[]{units * 25}));
+               return StationLogic.Outcome.of(out, 4, r.itemsFor(units), Component.translatable("station.wt_workshop.repair", units * 25));
             }
          } else {
             Modifier modifier = Modifier.forIngredient(input);
@@ -229,7 +229,7 @@ public final class StationLogic {
                   if (points >= m.perLevel) {
                      WorkshopTool.setDataKeepWear(out, data.withModifierAdded(m));
                      return StationLogic.Outcome.of(
-                        out, 4, take, Component.translatable("station.wt_workshop.add_modifier", new Object[]{m.displayName(current + 1)})
+                        out, 4, take, Component.translatable("station.wt_workshop.add_modifier", m.displayName(current + 1))
                      );
                   } else {
                      WorkshopTool.setDataKeepWear(out, data.withProgress(m, points));
@@ -237,7 +237,7 @@ public final class StationLogic {
                         out,
                         4,
                         take,
-                        Component.translatable("station.wt_workshop.progress_modifier", new Object[]{m.displayName(current + 1), points, m.perLevel})
+                        Component.translatable("station.wt_workshop.progress_modifier", m.displayName(current + 1), points, m.perLevel)
                      );
                   }
                }

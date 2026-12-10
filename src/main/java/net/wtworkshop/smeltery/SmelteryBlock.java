@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.wtworkshop.Registration;
 import org.jetbrains.annotations.Nullable;
@@ -34,7 +33,7 @@ public class SmelteryBlock extends HorizontalDirectionalBlock implements EntityB
 
    public SmelteryBlock(Properties properties) {
       super(properties.noOcclusion());
-      this.registerDefaultState((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH)).setValue(LIT, false));
+      this.registerDefaultState(((this.stateDefinition.any()).setValue(FACING, Direction.NORTH)).setValue(LIT, false));
    }
 
    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
@@ -47,11 +46,11 @@ public class SmelteryBlock extends HorizontalDirectionalBlock implements EntityB
    @Override protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context){return SHAPE;}
 
    protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
-      builder.add(new Property[]{FACING, LIT});
+      builder.add(FACING, LIT);
    }
 
    public BlockState getStateForPlacement(BlockPlaceContext context) {
-      return (BlockState)this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+      return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
    }
 
    @Nullable
@@ -83,7 +82,7 @@ public class SmelteryBlock extends HorizontalDirectionalBlock implements EntityB
    }
 
    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-      if ((Boolean)state.getValue(LIT)) {
+      if (state.getValue(LIT)) {
          double x = (double)pos.getX() + 0.5;
          double y = (double)pos.getY();
          double z = (double)pos.getZ() + 0.5;
@@ -91,7 +90,7 @@ public class SmelteryBlock extends HorizontalDirectionalBlock implements EntityB
             level.playLocalSound(x, y, z, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
          }
 
-         Direction dir = (Direction)state.getValue(FACING);
+         Direction dir = state.getValue(FACING);
          double side = random.nextDouble() * 0.6 - 0.3;
          double dx = dir.getAxis() == Axis.X ? (double)dir.getStepX() * 0.52 : side;
          double dz = dir.getAxis() == Axis.Z ? (double)dir.getStepZ() * 0.52 : side;

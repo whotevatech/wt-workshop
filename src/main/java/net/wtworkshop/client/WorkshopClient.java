@@ -1,8 +1,6 @@
 package net.wtworkshop.client;
 
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -44,9 +42,9 @@ public final class WorkshopClient {
 
    @SubscribeEvent
    public static void screens(RegisterMenuScreensEvent event) {
-      event.register((MenuType)Registration.STATION_MENU.get(), StationScreen::new);
-      event.register((MenuType)Registration.PART_BUILDER_MENU.get(), BuilderScreen::new);
-      event.register((MenuType)Registration.SMELTERY_MENU.get(), SmelteryScreen::new);
+      event.register(Registration.STATION_MENU.get(), StationScreen::new);
+      event.register(Registration.PART_BUILDER_MENU.get(), BuilderScreen::new);
+      event.register(Registration.SMELTERY_MENU.get(), SmelteryScreen::new);
    }
 
    @SubscribeEvent
@@ -54,14 +52,14 @@ public final class WorkshopClient {
       Registration.PARTS.values().forEach(part -> event.register((stack, layer) -> {
             ToolMaterial m = PartItem.material(stack);
             return layer == 0 && m != null ? m.color() : -1;
-         }, new ItemLike[]{(ItemLike)part.get()}));
+         }, part.get()));
       Registration.LEGACY_PARTS.values().forEach(part -> event.register((stack, layer) -> {
             ToolMaterial m = Materials.get(((LegacyPartItem)part.get()).materialId());
             return m == null ? -1 : m.color();
-         }, new ItemLike[]{(ItemLike)part.get()}));
-      event.register((stack, layer) -> Materials.ROSE_GOLD.color(), new ItemLike[]{(ItemLike)Registration.ROSE_GOLD_INGOT.get()});
-      event.register((stack, layer) -> Materials.AMETHYST_BRONZE.color(), new ItemLike[]{(ItemLike)Registration.AMETHYST_BRONZE_INGOT.get()});
-      Registration.TOOLS.values().forEach(tool -> event.register(WorkshopClient::toolColor, new ItemLike[]{(ItemLike)tool.get()}));
+         }, part.get()));
+      event.register((stack, layer) -> Materials.ROSE_GOLD.color(), Registration.ROSE_GOLD_INGOT.get());
+      event.register((stack, layer) -> Materials.AMETHYST_BRONZE.color(), Registration.AMETHYST_BRONZE_INGOT.get());
+      Registration.TOOLS.values().forEach(tool -> event.register(WorkshopClient::toolColor, tool.get()));
    }
 
    private static int toolColor(ItemStack stack, int layer) {

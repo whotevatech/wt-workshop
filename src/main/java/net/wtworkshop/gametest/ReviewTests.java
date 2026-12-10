@@ -7,7 +7,6 @@ import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.*;
 import net.neoforged.neoforge.event.level.BlockEvent;

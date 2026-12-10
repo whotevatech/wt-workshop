@@ -4,7 +4,6 @@ import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 import net.wtworkshop.compat.*;
 import net.wtworkshop.tool.*;
 import net.neoforged.api.distmarker.Dist;

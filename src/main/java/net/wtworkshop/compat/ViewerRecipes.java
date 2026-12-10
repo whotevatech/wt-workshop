@@ -9,6 +9,7 @@ import net.wtworkshop.*;
 import net.wtworkshop.material.*;
 import net.wtworkshop.part.*;
 import net.wtworkshop.smeltery.*;
+import net.wtworkshop.station.RecipeFill;
 import net.wtworkshop.station.StationLogic;
 import net.wtworkshop.tool.*;
 /** One live, viewer-independent catalogue shared by JEI and EMI. */
@@ -29,6 +30,36 @@ public final class ViewerRecipes {
  private static Component tr(String key,Object... args){return Component.translatable("viewer.wt_workshop."+key,args);}
  private static Slot item(net.minecraft.world.level.ItemLike item){return Slot.item(new ItemStack(item));}
  private static void add(List<Display> out,Kind kind,String id,List<Slot> in,List<Slot> cat,Slot result,Component... notes){out.add(new Display(kind,id(id),in,cat,result,List.of(notes)));}
+ /** Every material's version of a part, with the example material first, so recipe transfer accepts any of them. */
+ private static Slot parts(PartType type,ToolMaterial first){
+  var list=new ArrayList<ItemStack>();list.add(PartItem.create(type,first));
+  for(var m:Materials.all())if(m!=first&&m.supports(type.role))list.add(PartItem.create(type,m));
+  return new Slot(List.copyOf(list),null);
+ }
+ /** Which workstation a viewer recipe can be filled into, or null if it can't. */
+ public enum Target{STATION,BUILDER}
+ public static Target target(Kind kind){return switch(kind){case ASSEMBLY,MODIFIERS,EXPANSIONS->Target.STATION;case PARTS->Target.BUILDER;default->null;};}
+ /** A fill entry plus the index of the viewer slot it came from (inputs first, then catalysts). */
+ public record Planned(RecipeFill.Entry entry,int source){}
+ private static RecipeFill.Entry entry(int slot,Slot s){
+  var options=s.items().stream().filter(i->!i.isEmpty()).limit(RecipeFill.MAX_OPTIONS).map(i->i.copyWithCount(1)).toList();
+  int count=s.items().isEmpty()?1:Math.max(1,s.items().getFirst().getCount());
+  return new RecipeFill.Entry(slot,count,options);
+ }
+ /** How to fill a workstation for this recipe; empty if the recipe has no workstation or uses molten inputs. */
+ public static List<Planned> plan(Display d){
+  var target=target(d.kind());if(target==null)return List.of();
+  for(var s:d.inputs())if(s.molten()!=null||s.items().isEmpty())return List.of();
+  var out=new ArrayList<Planned>();
+  switch(d.kind()){
+   case ASSEMBLY->{for(int i=0;i<d.inputs().size()&&i<3;i++)out.add(new Planned(entry(StationLogic.HEAD+i,d.inputs().get(i)),i));}
+   case MODIFIERS,EXPANSIONS->{if(d.inputs().size()>=2){out.add(new Planned(entry(StationLogic.TOOL,d.inputs().get(0)),0));out.add(new Planned(entry(StationLogic.MATERIAL,d.inputs().get(1)),1));}}
+   case PARTS->{if(!d.inputs().isEmpty())out.add(new Planned(entry(1,d.inputs().get(0)),0));if(!d.catalysts().isEmpty())out.add(new Planned(entry(0,d.catalysts().get(0)),d.inputs().size()));}
+   default->{}
+  }
+  return List.copyOf(out);
+ }
+ public static List<RecipeFill.Entry> entries(List<Planned> plan){return plan.stream().map(Planned::entry).toList();}
  public static List<Display> build(Level level){
   if(level==null)return List.of();List<Display> out=new ArrayList<>();
   for(var type:PartType.values()){
@@ -41,7 +72,7 @@ public final class ViewerRecipes {
   for(var type:ToolType.values()){
    var head=PartItem.create(type.head,Materials.IRON);var handle=PartItem.create(type.handle,Materials.WOOD);var binding=PartItem.create(type.binding,Materials.STRING);
    var result=StationLogic.compute(List.of(head,handle,binding,ItemStack.EMPTY,ItemStack.EMPTY),level);
-   if(result.success())add(out,Kind.ASSEMBLY,"assembly/"+type.id(),List.of(Slot.item(head),Slot.item(handle),Slot.item(binding)),List.of(),Slot.item(result.result()),tr("assembly_example"));
+   if(result.success())add(out,Kind.ASSEMBLY,"assembly/"+type.id(),List.of(parts(type.head,Materials.IRON),parts(type.handle,Materials.WOOD),parts(type.binding,Materials.STRING)),List.of(),Slot.item(result.result()),tr("assembly_example"));
    for(var expansion:SlotExpansion.values())if(expansion.tier()<=WorkshopConfig.expansionTierLimit()){
     var data=ToolData.of("iron","wood","string");for(var previous:SlotExpansion.values())if(previous.tier()<expansion.tier())data=data.withExpansion(previous.id());
     var tool=WorkshopTool.create(type,data);var resultExpansion=StationLogic.compute(List.of(ItemStack.EMPTY,ItemStack.EMPTY,ItemStack.EMPTY,tool,expansion.item()),level);

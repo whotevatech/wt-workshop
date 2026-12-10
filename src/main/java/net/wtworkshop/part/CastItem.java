@@ -24,7 +24,7 @@ public class CastItem extends Item {
    }
 
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-      lines.add(Component.translatable("tooltip.wt_workshop.cast.cost", new Object[]{this.amount() / 90}).withStyle(ChatFormatting.GOLD));
+      lines.add(Component.translatable("tooltip.wt_workshop.cast.cost", this.amount() / 90).withStyle(ChatFormatting.GOLD));
       lines.add(Component.translatable("tooltip.wt_workshop.cast.use").withStyle(ChatFormatting.GRAY));
    }
 }

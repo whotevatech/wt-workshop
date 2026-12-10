@@ -94,7 +94,7 @@ public record ToolStats(
             tierRank = 4;
          }
 
-         Tier tier = (Tier)(head.tier() == Tiers.GOLD && tierRank == 0 ? Tiers.GOLD : (Tier)TIER_ORDER.get(tierRank));
+         Tier tier = (head.tier() == Tiers.GOLD && tierRank == 0 ? Tiers.GOLD : TIER_ORDER.get(tierRank));
          int level = Math.min(data.level(), WorkshopConfig.maxLevel());
          int upgrades = WorkshopConfig.baseUpgradeSlots() + level + traits.getOrDefault(Trait.ENHANCED, 0) + data.expansionTier()*WorkshopConfig.expansionUpgradeSlots();
          int abilities = WorkshopConfig.baseAbilitySlots() + (level >= 5 ? 1 : 0) + (level >= 10 ? 1 : 0) + (data.expansionTier()==3?WorkshopConfig.finalExpansionAbilitySlots():0);

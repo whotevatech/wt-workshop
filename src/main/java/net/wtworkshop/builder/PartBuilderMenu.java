@@ -7,11 +7,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.DataSlot;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.wtworkshop.Registration;
 import net.wtworkshop.part.PartType;
 import net.wtworkshop.part.PatternItem;
@@ -39,7 +36,7 @@ public class PartBuilderMenu extends AbstractContainerMenu {
    }
 
    public PartBuilderMenu(int id, Inventory inventory, ContainerLevelAccess access) {
-      super((MenuType)Registration.PART_BUILDER_MENU.get(), id);
+      super(Registration.PART_BUILDER_MENU.get(), id);
       this.player = inventory.player;
       this.access = access;
       this.selected.set(-1);
@@ -82,12 +79,12 @@ public class PartBuilderMenu extends AbstractContainerMenu {
       });
       this.addSlot(new Slot(this.inputs, 0, 25, 57) {
          public boolean mayPlace(ItemStack stack) {
-            return stack.getItem() instanceof PatternItem || stack.is((Item)Registration.BLANK_PATTERN.get());
+            return stack.getItem() instanceof PatternItem || stack.is(Registration.BLANK_PATTERN.get());
          }
       });
       this.addSlot(new Slot(this.inputs, 1, 81, 57) {
          public boolean mayPlace(ItemStack stack) {
-            return !(stack.getItem() instanceof PatternItem) && !stack.is((Item)Registration.BLANK_PATTERN.get());
+            return !(stack.getItem() instanceof PatternItem) && !stack.is(Registration.BLANK_PATTERN.get());
          }
       });
 
@@ -123,7 +120,7 @@ public class PartBuilderMenu extends AbstractContainerMenu {
    }
 
    public boolean carving() {
-      return this.pattern().is((Item)Registration.BLANK_PATTERN.get());
+      return this.pattern().is(Registration.BLANK_PATTERN.get());
    }
 
    public boolean clickMenuButton(Player p, int id) {
@@ -144,7 +141,7 @@ public class PartBuilderMenu extends AbstractContainerMenu {
    }
 
    public boolean stillValid(Player p) {
-      return stillValid(this.access, p, (Block)Registration.PART_BUILDER.get());
+      return stillValid(this.access, p, Registration.PART_BUILDER.get());
    }
 
    public void removed(Player p) {

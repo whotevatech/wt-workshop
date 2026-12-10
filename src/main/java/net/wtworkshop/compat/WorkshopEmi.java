@@ -24,12 +24,15 @@ public final class WorkshopEmi implements EmiPlugin {
   for(var molten:Molten.all())registry.addEmiStack(new MoltenEmiStack(molten.id(),90));
   for(var part:Registration.PARTS.values())registry.setDefaultComparison(part.get(),Comparison.compareData(s->s.getItemStack().get(Registration.PART_MATERIAL.get())));
   for(var part:PartType.values())for(var m:net.wtworkshop.material.Materials.all())if(m.supports(part.role))registry.addEmiStack(EmiStack.of(PartItem.create(part,m)));
+  registry.addRecipeHandler(Registration.STATION_MENU.get(),new EmiTransfer<>(ViewerRecipes.Target.STATION));
+  registry.addRecipeHandler(Registration.PART_BUILDER_MENU.get(),new EmiTransfer<>(ViewerRecipes.Target.BUILDER));
   var recipes=ViewerRecipes.build(Minecraft.getInstance().level);registeredCount=recipes.size();for(var recipe:recipes)registry.addRecipe(new Recipe(recipe));
   org.slf4j.LoggerFactory.getLogger("WT Workshop").info("Registered {} native EMI workshop recipes",registeredCount);
  }
  public static EmiIngredient ingredient(ViewerRecipes.Slot s){if(s.molten()!=null)return new MoltenEmiStack(s.molten().molten(),s.molten().amount());return EmiIngredient.of(s.items().stream().map(i->EmiStack.of(i.copyWithCount(1))).toList(),s.items().isEmpty()?1:s.items().getFirst().getCount());}
  public static final class Recipe extends BasicEmiRecipe {
   private final ViewerRecipes.Display recipe;
+  public ViewerRecipes.Display display(){return recipe;}
   public Recipe(ViewerRecipes.Display r){super(CATEGORIES.get(r.kind()),r.id(),ViewerDrawing.WIDTH,ViewerDrawing.height(r.kind()));recipe=r;for(var s:r.inputs())inputs.add(ingredient(s));for(var s:r.catalysts())catalysts.add(ingredient(s));outputs.add(r.output().molten()!=null?new MoltenEmiStack(r.output().molten().molten(),r.output().molten().amount()):EmiStack.of(r.output().items().getFirst()));}
   @Override public boolean supportsRecipeTree(){return recipe.kind()!=ViewerRecipes.Kind.MODIFIERS;}
   @Override public void addWidgets(WidgetHolder widgets){

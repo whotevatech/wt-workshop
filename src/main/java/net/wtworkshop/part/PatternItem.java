@@ -18,7 +18,7 @@ public class PatternItem extends Item {
    }
 
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-      lines.add(Component.translatable("tooltip.wt_workshop.pattern.cost", new Object[]{this.type.cost}).withStyle(ChatFormatting.GOLD));
+      lines.add(Component.translatable("tooltip.wt_workshop.pattern.cost", this.type.cost).withStyle(ChatFormatting.GOLD));
       lines.add(Component.translatable("tooltip.wt_workshop.pattern.use").withStyle(ChatFormatting.GRAY));
    }
 }

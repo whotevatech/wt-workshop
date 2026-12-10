@@ -25,10 +25,8 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags.Items;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -132,7 +130,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
    };
 
    public SmelteryBlockEntity(BlockPos pos, BlockState state) {
-      super((BlockEntityType)Registration.SMELTERY_BE.get(), pos, state);
+      super(Registration.SMELTERY_BE.get(), pos, state);
    }
 
    private void trackAll() {
@@ -169,10 +167,10 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
       if (molten == null) {
          return null;
       } else if (cast.isEmpty()) {
-         return molten.block() == null ? null : new SmelteryBlockEntity.CastPlan(new ItemStack((ItemLike)molten.block().get()), molten.blockAmount(), false);
+         return molten.block() == null ? null : new SmelteryBlockEntity.CastPlan(new ItemStack(molten.block().get()), molten.blockAmount(), false);
       } else if (cast.getItem() instanceof CastItem c) {
          if (c.type == null) {
-            return new SmelteryBlockEntity.CastPlan(new ItemStack((ItemLike)molten.ingot().get()), 90, false);
+            return new SmelteryBlockEntity.CastPlan(new ItemStack(molten.ingot().get()), 90, false);
          } else {
             ToolMaterial m = molten.material() == null ? null : Materials.get(molten.material());
             return m != null && m.supports(c.type.role) ? new SmelteryBlockEntity.CastPlan(PartItem.create(c.type, m), c.amount(), false) : null;
@@ -180,9 +178,9 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
       } else if (molten != Molten.GOLD) {
          return null;
       } else if (cast.getItem() instanceof PatternItem p) {
-         return new SmelteryBlockEntity.CastPlan(new ItemStack((ItemLike)Registration.CASTS.get(p.type).get()), 180, true);
+         return new SmelteryBlockEntity.CastPlan(new ItemStack(Registration.CASTS.get(p.type).get()), 180, true);
       } else {
-         return cast.is(Items.INGOTS) ? new SmelteryBlockEntity.CastPlan(new ItemStack((ItemLike)Registration.INGOT_CAST.get()), 180, true) : null;
+         return cast.is(Items.INGOTS) ? new SmelteryBlockEntity.CastPlan(new ItemStack(Registration.INGOT_CAST.get()), 180, true) : null;
       }
    }
 
@@ -327,7 +325,7 @@ public class SmelteryBlockEntity extends BlockEntity implements MenuProvider {
       changed |= this.tickCasting();
       boolean lit = this.burn > 0;
       if (lit != wasLit && state.hasProperty(SmelteryBlock.LIT)) {
-         level.setBlock(pos, (BlockState)state.setValue(SmelteryBlock.LIT, lit), 3);
+         level.setBlock(pos, state.setValue(SmelteryBlock.LIT, lit), 3);
       }
 
       if (changed) {

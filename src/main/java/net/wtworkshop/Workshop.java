@@ -1,6 +1,5 @@
 package net.wtworkshop;
 
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -19,6 +18,7 @@ public final class Workshop {
    public Workshop(IEventBus bus, ModContainer container) {
       Registration.register(bus);
       bus.addListener(net.wtworkshop.network.RenameToolPayload::register);
+      bus.addListener(net.wtworkshop.network.FillRecipePayload::register);
       bus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e)->net.wtworkshop.api.AddonModifiers.freeze());
       container.registerConfig(Type.SERVER, WorkshopConfig.SPEC);
       bus.addListener(Loading.class, e -> ToolStats.clearCache());
@@ -27,6 +27,6 @@ public final class Workshop {
    }
 
    private static void capabilities(RegisterCapabilitiesEvent event) {
-      event.registerBlockEntity(ItemHandler.BLOCK, (BlockEntityType)Registration.SMELTERY_BE.get(), SmelteryBlockEntity::itemHandler);
+      event.registerBlockEntity(ItemHandler.BLOCK, Registration.SMELTERY_BE.get(), SmelteryBlockEntity::itemHandler);
    }
 }

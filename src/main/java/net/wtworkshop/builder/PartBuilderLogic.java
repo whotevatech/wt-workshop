@@ -2,9 +2,7 @@ package net.wtworkshop.builder;
 
 import java.util.Optional;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.wtworkshop.Registration;
 import net.wtworkshop.material.MaterialRecipe;
@@ -21,14 +19,14 @@ public final class PartBuilderLogic {
    public static PartBuilderLogic.Outcome compute(ItemStack pattern, ItemStack material, int selected, Level level) {
       if (pattern.isEmpty()) {
          return PartBuilderLogic.Outcome.fail("need_pattern");
-      } else if (pattern.is((Item)Registration.BLANK_PATTERN.get())) {
+      } else if (pattern.is(Registration.BLANK_PATTERN.get())) {
          if (selected >= 0 && selected < PartType.values().length) {
             PartType type = PartType.values()[selected];
             return new PartBuilderLogic.Outcome(
-               new ItemStack((ItemLike)Registration.PATTERNS.get(type).get()),
+               new ItemStack(Registration.PATTERNS.get(type).get()),
                1,
                0,
-               Component.translatable("builder.wt_workshop.carve", new Object[]{type.displayName()})
+               Component.translatable("builder.wt_workshop.carve", type.displayName())
             );
          } else {
             return PartBuilderLogic.Outcome.fail("choose_pattern");
@@ -50,7 +48,7 @@ public final class PartBuilderLogic {
                   return material.getCount() < items
                      ? PartBuilderLogic.Outcome.fail("not_enough", items, material.getHoverName())
                      : new PartBuilderLogic.Outcome(
-                        PartItem.create(p.type, m), 0, items, Component.translatable("builder.wt_workshop.make", new Object[]{items, material.getHoverName()})
+                        PartItem.create(p.type, m), 0, items, Component.translatable("builder.wt_workshop.make", items, material.getHoverName())
                      );
                }
             } else {

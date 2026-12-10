@@ -1,3 +1,13 @@
+# 0.8.4-beta.1
+
+- **Recipe transfer:** the JEI "+" button and EMI's fill button now work on the Tool Station and Part Builder. Pick a tool assembly, modifier, expansion brace or part recipe and the station fills itself from your inventory. Shift-click to move a whole stack of modifier ingredients or part materials.
+  - Assembly recipes accept any material for each part, not just the example shown.
+  - Whatever was already in the station goes back to your inventory first; nothing is ever created or lost.
+  - Needs WT Workshop on the server (as always) but works with JEI or EMI installed on the client only.
+- Code tidy-up: removed leftover decompiler clutter (redundant casts, unused imports, odd loops) with no gameplay changes.
+- Added GameTests for recipe filling, and client checks with real JEI and EMI.
+- BeeBlock addon 0.2.2-beta.1 works with this version unchanged.
+
 # 0.8.3-beta.1
 
 - Renamed the honeycomb binding's trait from Waxed to **Honeyed**, so it no longer shares a name with the BeeBlock addon's Waxed modifier. The effect is unchanged (+5% mining speed per level), and existing tools update automatically.

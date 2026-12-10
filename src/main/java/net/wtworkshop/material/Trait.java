@@ -38,7 +38,7 @@ public enum Trait {
    public Component displayName(int level) {
       Component name = Component.translatable("trait.wt_workshop." + this.id());
       return level > 1
-         ? Component.translatable("wt_workshop.level_suffix", new Object[]{name, Component.translatable("enchantment.level." + level)}).withStyle(this.color)
+         ? Component.translatable("wt_workshop.level_suffix", name, Component.translatable("enchantment.level." + level)).withStyle(this.color)
          : name.copy().withStyle(this.color);
    }
 
